@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://swarajyatour.vercel.app/api',
+  baseURL: 'https://swarjyatour.vercel.app/api',
 });
 
 // Cars
