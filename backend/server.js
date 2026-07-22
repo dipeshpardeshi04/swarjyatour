@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
-const db = require('./database');
+require('dotenv').config();
+
+const { Car, Package, Enquiry } = require('./database');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -11,114 +13,126 @@ app.use(express.json({ limit: '10mb' }));
 // ========================
 // CARS API
 // ========================
-app.get('/api/cars', (req, res) => {
-  db.all("SELECT * FROM cars", [], (err, rows) => {
-    if (err) return res.status(500).json({ error: err.message });
-    rows = rows.map(r => ({
-      ...r,
-      pricing: tryParse(r.pricing, []),
-      tags: tryParse(r.tags, []),
-      photos: tryParse(r.photos, [])
-    }));
-    res.json(rows);
-  });
+app.get('/api/cars', async (req, res) => {
+  try {
+    const cars = await Car.find({});
+    res.json(cars);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-app.post('/api/cars', (req, res) => {
-  const { name, sub, emoji, gradient, tags, pricing, desc, photos } = req.body;
-  const id = 'c_' + Date.now();
-  db.run(`INSERT INTO cars (id, name, sub, emoji, gradient, tags, pricing, desc, photos) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    [id, name, sub, emoji, gradient, JSON.stringify(tags || []), JSON.stringify(pricing || []), desc, JSON.stringify(photos || [])],
-    function(err) {
-      if (err) return res.status(500).json({ error: err.message });
-      res.json({ success: true, id });
+app.post('/api/cars', async (req, res) => {
+  try {
+    const { name, sub, emoji, gradient, tags, pricing, desc, photos } = req.body;
+    const id = 'c_' + Date.now();
+    await Car.create({
+      id, name, sub, emoji, gradient, tags: tags || [], pricing: pricing || [], desc, photos: photos || []
     });
+    res.json({ success: true, id });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-app.put('/api/cars/:id', (req, res) => {
-  const { name, sub, emoji, gradient, tags, pricing, desc, photos } = req.body;
-  db.run(`UPDATE cars SET name=?, sub=?, emoji=?, gradient=?, tags=?, pricing=?, desc=?, photos=? WHERE id=?`,
-    [name, sub, emoji, gradient, JSON.stringify(tags || []), JSON.stringify(pricing || []), desc, JSON.stringify(photos || []), req.params.id],
-    function(err) {
-      if (err) return res.status(500).json({ error: err.message });
-      res.json({ success: true });
+app.put('/api/cars/:id', async (req, res) => {
+  try {
+    const { name, sub, emoji, gradient, tags, pricing, desc, photos } = req.body;
+    await Car.findOneAndUpdate({ id: req.params.id }, {
+      name, sub, emoji, gradient, tags: tags || [], pricing: pricing || [], desc, photos: photos || []
     });
-});
-
-app.delete('/api/cars/:id', (req, res) => {
-  db.run("DELETE FROM cars WHERE id=?", [req.params.id], function(err) {
-    if (err) return res.status(500).json({ error: err.message });
     res.json({ success: true });
-  });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/cars/:id', async (req, res) => {
+  try {
+    await Car.deleteOne({ id: req.params.id });
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // ========================
 // PACKAGES API
 // ========================
-app.get('/api/packages', (req, res) => {
-  db.all("SELECT * FROM packages", [], (err, rows) => {
-    if (err) return res.status(500).json({ error: err.message });
-    rows = rows.map(r => ({
-      ...r,
-      photos: tryParse(r.photos, [])
-    }));
-    res.json(rows);
-  });
+app.get('/api/packages', async (req, res) => {
+  try {
+    const packages = await Package.find({});
+    res.json(packages);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-app.post('/api/packages', (req, res) => {
-  const { cat, name, emoji, badge, duration, capacity, price, gradient, desc, includes, photos } = req.body;
-  const id = 'p_' + Date.now();
-  db.run(`INSERT INTO packages (id, cat, name, emoji, badge, duration, capacity, price, gradient, desc, includes, photos) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    [id, cat, name, emoji, badge, duration, capacity, price, gradient, desc, includes, JSON.stringify(photos || [])],
-    function(err) {
-      if (err) return res.status(500).json({ error: err.message });
-      res.json({ success: true, id });
+app.post('/api/packages', async (req, res) => {
+  try {
+    const { cat, name, emoji, badge, duration, capacity, price, gradient, desc, includes, photos } = req.body;
+    const id = 'p_' + Date.now();
+    await Package.create({
+      id, cat, name, emoji, badge, duration, capacity, price, gradient, desc, includes, photos: photos || []
     });
+    res.json({ success: true, id });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-app.put('/api/packages/:id', (req, res) => {
-  const { cat, name, emoji, badge, duration, capacity, price, gradient, desc, includes, photos } = req.body;
-  db.run(`UPDATE packages SET cat=?, name=?, emoji=?, badge=?, duration=?, capacity=?, price=?, gradient=?, desc=?, includes=?, photos=? WHERE id=?`,
-    [cat, name, emoji, badge, duration, capacity, price, gradient, desc, includes, JSON.stringify(photos || []), req.params.id],
-    function(err) {
-      if (err) return res.status(500).json({ error: err.message });
-      res.json({ success: true });
+app.put('/api/packages/:id', async (req, res) => {
+  try {
+    const { cat, name, emoji, badge, duration, capacity, price, gradient, desc, includes, photos } = req.body;
+    await Package.findOneAndUpdate({ id: req.params.id }, {
+      cat, name, emoji, badge, duration, capacity, price, gradient, desc, includes, photos: photos || []
     });
-});
-
-app.delete('/api/packages/:id', (req, res) => {
-  db.run("DELETE FROM packages WHERE id=?", [req.params.id], function(err) {
-    if (err) return res.status(500).json({ error: err.message });
     res.json({ success: true });
-  });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/packages/:id', async (req, res) => {
+  try {
+    await Package.deleteOne({ id: req.params.id });
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // ========================
 // ENQUIRIES API
 // ========================
-app.get('/api/enquiries', (req, res) => {
-  db.all("SELECT * FROM enquiries ORDER BY created_at DESC", [], (err, rows) => {
-    if (err) return res.status(500).json({ error: err.message });
-    res.json(rows);
-  });
+app.get('/api/enquiries', async (req, res) => {
+  try {
+    const enquiries = await Enquiry.find({}).sort({ created_at: -1 });
+    res.json(enquiries);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-app.post('/api/enquiries', (req, res) => {
-  const { name, phone, service, date, pax, pickup, dest, msg } = req.body;
-  db.run(`INSERT INTO enquiries (name, phone, service, date, pax, pickup, dest, msg) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    [name, phone, service, date, pax, pickup, dest, msg],
-    function(err) {
-      if (err) return res.status(500).json({ error: err.message });
-      res.json({ success: true, id: this.lastID });
+app.post('/api/enquiries', async (req, res) => {
+  try {
+    const { name, phone, service, date, pax, pickup, dest, msg } = req.body;
+    const newEnq = await Enquiry.create({
+      name, phone, service, date, pax, pickup, dest, msg
     });
+    res.json({ success: true, id: newEnq._id });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-app.delete('/api/enquiries/:id', (req, res) => {
-  db.run("DELETE FROM enquiries WHERE id=?", [req.params.id], function(err) {
-    if (err) return res.status(500).json({ error: err.message });
+app.delete('/api/enquiries/:id', async (req, res) => {
+  try {
+    await Enquiry.deleteOne({ _id: req.params.id });
     res.json({ success: true });
-  });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // ========================
@@ -133,13 +147,6 @@ app.post('/api/admin/login', (req, res) => {
   }
 });
 
-// ========================
-// HELPERS
-// ========================
-function tryParse(val, fallback) {
-  try { return JSON.parse(val); } catch { return fallback; }
-}
-
 app.listen(PORT, () => {
-  console.log(`Backend running on http://localhost:${PORT}`);
+  console.log(\`Backend running on http://localhost:\${PORT}\`);
 });
