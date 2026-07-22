@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Car Rental Nashik - SWARAJYA Travels | AC Cars, Live Availability</title>
+<meta name="description" content="Hire AC car with driver in Nashik. Maruti Swift Dzire and Toyota Innova. Live booking calendar, fare calculator. Call +91-9270599596."/>
+<link rel="stylesheet" href="css/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div id="lightbox" class="lightbox hidden" onclick="if(event.target===this)closeLightbox()"><button class="lb-close" onclick="closeLightbox()">X</button><button class="lb-prev" onclick="lightboxPrev()">&#8249;</button><button class="lb-next" onclick="lightboxNext()">&#8250;</button><div class="lb-wrap"><img id="lbImg" src="" alt=""/></div><div id="lbDots" class="lb-dots"></div><div id="lbCount" class="lb-count"></div></div>
+<button id="backToTop" class="back-to-top">&#8593;</button>
+<a href="https://wa.me/919270599596?text=Hi+I+need+a+car" class="whatsapp-float" target="_blank" rel="noopener"><img src="assets/whatsapp-icon.svg" alt="" width="22" height="22"/><span>WhatsApp</span></a>
+<div class="topbar"><div class="container topbar-inner"><div class="topbar-links"><span><span class="tbl-dot"></span>24x7 Available</span><span>Nashik, Maharashtra</span></div><div class="topbar-right"><a href="tel:+919270599596" class="tb-call">+91-9270599596</a><button class="lang-btn" id="langToggle">EN</button></div></div></div>
+<header class="site-header" id="siteHeader"><div class="container header-inner">
+  <a href="index.html" class="logo"><div class="logo-icon"><img src="assets/logo.svg" alt="SWARAJYA" width="52" height="52"/></div><div class="logo-text"><strong style="text-transform:uppercase;letter-spacing:1.5px;font-size:1.1rem;">SWARAJYA</strong><small>Tour &amp; Travels &middot; Nashik</small></div></a>
+  <nav class="main-nav" id="mainNav"><ul><li><a href="index.html">Home</a></li><li><a href="packages.html">Packages</a></li><li><a href="car-rental.html" class="active">Car Rental</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#enquiry">Book Now</a></li></ul></nav>
+  <a href="tel:+919270599596" class="btn btn-red header-cta btn-sm">Call Now</a>
+  <button class="hamburger" id="hamburger" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+
+<section class="page-hero" style="background:linear-gradient(110deg,#0d1b2a 45%,#1b2d4a 100%);padding:80px 0 60px;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:url(https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1400&q=80) center/cover;opacity:.15;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="sec-label" style="display:inline-flex;margin-bottom:16px;">Car Rental with Driver - Live Availability</div>
+    <h1 style="color:#fff;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;margin-bottom:12px;">Car Rental in Nashik</h1>
+    <p style="color:rgba(255,255,255,.7);font-size:1rem;margin-bottom:28px;max-width:520px;">Clean AC cars &middot; Experienced drivers &middot; Live booking calendar &middot; Transparent pricing</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="tel:+919270599596" class="btn btn-orange btn-lg">Call to Book</a>
+      <a href="https://wa.me/919270599596?text=Hi+I+need+a+car" class="btn btn-ghost btn-lg" target="_blank">WhatsApp</a>
+      <a href="#availability" class="btn btn-ghost btn-lg">Check Availability</a>
+    </div>
+  </div>
+</section>
+
+<section class="hiw-section section-pad"><div class="container"><div class="sec-head reveal"><div class="sec-label">Simple Process</div><h2 class="sec-title">How to <span>Book</span></h2></div><div class="hiw-grid"><div class="hiw-step reveal d1"><div class="hiw-num">1</div><span class="hiw-ico">&#128197;</span><h4>Check Availability</h4><p>Pick your date - see which cars are free</p></div><div class="hiw-step reveal d2"><div class="hiw-num">2</div><span class="hiw-ico">&#128663;</span><h4>Choose Your Car</h4><p>Dzire for small groups, Innova for large groups</p></div><div class="hiw-step reveal d3"><div class="hiw-num">3</div><span class="hiw-ico">&#9989;</span><h4>Confirm Booking</h4><p>Car &amp; driver auto-assigned, WhatsApp confirmation</p></div><div class="hiw-step reveal d4"><div class="hiw-num">4</div><span class="hiw-ico">&#128205;</span><h4>Track Your Trip</h4><p>Live status from driver assignment to completion</p></div></div></div></section>
+
+<section class="section-pad" id="availability" style="background:var(--off-white);"><div class="container"><div class="sec-head reveal"><div class="sec-label">Live Availability</div><h2 class="sec-title">Check Car <span>Availability</span></h2><p class="sec-sub">Click any date - prevents double bookings</p></div><div class="avail-wrap reveal"><div class="avail-calendar-col"><div class="avail-cal-header"><button class="cal-nav-btn" id="calPrev">&#8249;</button><span id="calMonthYear" style="font-weight:700;font-size:1rem;"></span><button class="cal-nav-btn" id="calNext">&#8250;</button></div><div class="avail-calendar" id="availCalendar"></div><div class="avail-legend"><span class="leg-item"><span class="leg-dot" style="background:#27ae60;"></span>Available</span><span class="leg-item"><span class="leg-dot" style="background:#e74c3c;"></span>Fully Booked</span><span class="leg-item"><span class="leg-dot" style="background:#f39c12;"></span>1 Car Free</span><span class="leg-item"><span class="leg-dot" style="background:#ccc;"></span>Past</span></div></div><div class="avail-result-col"><div id="availResult" class="avail-result"><div style="text-align:center;padding:40px 20px;color:#aaa;"><div style="font-size:3rem;margin-bottom:12px;">&#128197;</div><p>Click a date to check availability</p></div></div><div id="quickBookForm" style="display:none;" class="quick-book-form"><h4>Book This Date</h4><input type="hidden" id="qbDate"/><div class="form-group" style="margin-bottom:10px;"><label class="form-lbl">Full Name *</label><input class="form-ctrl" type="text" id="qbName" placeholder="Your full name"/></div><div class="form-group" style="margin-bottom:10px;"><label class="form-lbl">Phone Number *</label><input class="form-ctrl" type="tel" id="qbPhone" placeholder="10-digit mobile"/></div><div class="form-group" style="margin-bottom:10px;"><label class="form-lbl">Destination</label><input class="form-ctrl" type="text" id="qbTrip" placeholder="e.g. Nashik to Mumbai"/></div><div class="form-group" style="margin-bottom:12px;"><label class="form-lbl">Passengers</label><input class="form-ctrl" type="number" id="qbPax" min="1" max="12" placeholder="e.g. 4"/></div><button class="btn btn-red btn-full" onclick="confirmQuickBooking()">Confirm Booking</button></div></div></div></div></section>
+
+<!-- HARDCODED CARS WITH REAL PHOTOS -->
+<section class="section-pad" id="cars" style="background:#fff;"><div class="container">
+  <div class="sec-head reveal"><div class="sec-label">Our Fleet</div><h2 class="sec-title">Choose Your <span>Car</span></h2><p class="sec-sub">All AC, clean &amp; well-maintained - driven by experienced local drivers</p></div>
+  <div class="car-grid">
+
+    <!-- CAR 1: Maruti Swift Dzire -->
+    <div class="car-card reveal">
+      <div class="car-thumb" style="position:relative;">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/45691/dzire-exterior-right-front-three-quarter-2.jpeg?q=80" alt="Maruti Swift Dzire" style="width:100%;height:220px;object-fit:cover;" onerror="this.src='';this.parentElement.style.background='linear-gradient(135deg,#1a2a6c,#2e4482)';this.parentElement.innerHTML='<div style=width:100%;height:220px;display:flex;align-items:center;justify-content:center;font-size:5rem;>&#128663;</div>'"/>
+        <div style="position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);color:#fff;padding:4px 12px;border-radius:99px;font-size:.75rem;font-weight:700;backdrop-filter:blur(4px);">Sedan</div>
+      </div>
+      <div class="car-info">
+        <h3>Maruti Swift Dzire</h3>
+        <p class="car-sub">Sedan &bull; AC &bull; 4+1 Seater</p>
+        <p class="car-desc">Perfect for families &amp; couples. Comfortable, fuel-efficient sedan with AC, GPS and spacious boot.</p>
+        <div class="car-tags"><span class="car-tag">AC</span><span class="car-tag">4 Seater</span><span class="car-tag">GPS</span><span class="car-tag">Fuel Efficient</span></div>
+        <div id="dzire-pricing">
+          <table class="pricing-table"><thead><tr><th>Trip Type</th><th>Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Local (4 hrs / 40 km)</td><td id="dp0">Loading...</td></tr>
+            <tr><td>Full Day (8 hrs / 80 km)</td><td id="dp1">Loading...</td></tr>
+            <tr><td>Nashik to Mumbai</td><td id="dp2">Loading...</td></tr>
+            <tr><td>Nashik to Shirdi</td><td id="dp3">Loading...</td></tr>
+            <tr><td>Nashik to Pune</td><td id="dp4">Loading...</td></tr>
+            <tr><td>Per KM (extra)</td><td id="dp5">Loading...</td></tr>
+          </tbody></table>
+        </div>
+        <div class="car-btns">
+          <a href="https://wa.me/919270599596?text=Hi+I+want+to+book+Maruti+Swift+Dzire" class="btn btn-wa btn-sm" target="_blank">Book on WhatsApp</a>
+          <a href="tel:+919270599596" class="btn btn-orange btn-sm">Call Now</a>
+          <a href="#availability" class="btn btn-outline btn-sm">Check Date</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAR 2: Toyota Innova Crysta -->
+    <div class="car-card reveal d2">
+      <div class="car-thumb" style="position:relative;">
+        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/115025/innova-crysta-exterior-right-front-three-quarter-4.jpeg?q=80" alt="Toyota Innova Crysta" style="width:100%;height:220px;object-fit:cover;" onerror="this.src='';this.parentElement.style.background='linear-gradient(135deg,#4a1942,#7b2d6e)';this.parentElement.innerHTML='<div style=width:100%;height:220px;display:flex;align-items:center;justify-content:center;font-size:5rem;>&#128665;</div>'"/>
+        <div style="position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);color:#fff;padding:4px 12px;border-radius:99px;font-size:.75rem;font-weight:700;backdrop-filter:blur(4px);">Premium MUV</div>
+      </div>
+      <div class="car-info">
+        <h3>Toyota Innova Crysta</h3>
+        <p class="car-sub">MUV &bull; AC &bull; 6+1 Seater</p>
+        <p class="car-desc">Ideal for groups &amp; families. Premium MUV with extra legroom, massive luggage space and superior comfort.</p>
+        <div class="car-tags"><span class="car-tag">AC</span><span class="car-tag">6 Seater</span><span class="car-tag">Premium</span><span class="car-tag">Extra Luggage</span></div>
+        <div id="innova-pricing">
+          <table class="pricing-table"><thead><tr><th>Trip Type</th><th>Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Local (4 hrs / 40 km)</td><td id="ip0">Loading...</td></tr>
+            <tr><td>Full Day (8 hrs / 80 km)</td><td id="ip1">Loading...</td></tr>
+            <tr><td>Nashik to Mumbai</td><td id="ip2">Loading...</td></tr>
+            <tr><td>Nashik to Shirdi</td><td id="ip3">Loading...</td></tr>
+            <tr><td>Nashik to Pune</td><td id="ip4">Loading...</td></tr>
+            <tr><td>Per KM (extra)</td><td id="ip5">Loading...</td></tr>
+          </tbody></table>
+        </div>
+        <div class="car-btns">
+          <a href="https://wa.me/919270599596?text=Hi+I+want+to+book+Toyota+Innova+Crysta" class="btn btn-wa btn-sm" target="_blank">Book on WhatsApp</a>
+          <a href="tel:+919270599596" class="btn btn-orange btn-sm">Call Now</a>
+          <a href="#availability" class="btn btn-outline btn-sm">Check Date</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div></section>
+
+<section class="section-pad" id="trackTrip" style="background:var(--off-white);"><div class="container"><div class="sec-head reveal"><div class="sec-label">Live Tracking</div><h2 class="sec-title">Track Your <span>Trip</span></h2><p class="sec-sub">Enter your phone number to see your trip status</p></div><div class="track-wrap reveal"><div class="track-form"><div class="form-group"><label class="form-lbl" style="margin-bottom:8px;display:block;">Your Phone Number</label><div style="display:flex;gap:10px;"><input class="form-ctrl" type="tel" id="trackPhone" placeholder="10-digit mobile number"/><button class="btn btn-red" onclick="trackTrip()">Track</button></div></div><div id="trackResult" style="margin-top:16px;"></div></div><div class="track-status-legend"><h4 style="font-size:.9rem;font-weight:700;margin-bottom:14px;color:#555;">Trip Status Stages</h4><div class="status-step done"><span>&#9989;</span> Booking Confirmed</div><div class="status-step"><span>&#128663;</span> Driver Assigned</div><div class="status-step"><span>&#127950;</span> Driver On the Way</div><div class="status-step"><span>&#128994;</span> Trip Started</div><div class="status-step"><span>&#127937;</span> Trip Completed</div></div></div></div></section>
+
+<section class="calc-section section-pad" id="fareCalc"><div class="container"><div class="sec-head reveal"><div class="sec-label" style="color:var(--yellow);background:rgba(252,191,73,.1);border-color:rgba(252,191,73,.25);">Instant Estimate</div><h2 class="sec-title" style="color:#fff;">Fare <span>Calculator</span></h2><p class="sec-sub" style="color:rgba(255,255,255,.55);">Get estimated fare before booking</p></div><div class="calc-wrap reveal"><div class="calc-form"><div><label>Select Route</label><select id="fcRoute"><option value="">Choose Route</option><option>Nashik &rarr; Mumbai</option><option>Nashik &rarr; Pune</option><option>Nashik &rarr; Shirdi</option><option>Nashik &rarr; Aurangabad</option><option>Nashik &rarr; Trimbakeshwar</option><option>Nashik &rarr; Saputara</option><option>Custom</option></select></div><div class="hidden" id="fcCustomKm"><label>Distance (km)</label><input type="number" id="fcKm" placeholder="e.g. 120" min="1"/></div><div><label>Select Car</label><select id="fcCar"><option value="">Choose Car</option></select></div><div><label>Passengers</label><input type="number" id="fcPax" placeholder="4" min="1" max="20" value="2"/></div></div><div id="fcResult" class="calc-result"><div class="calc-placeholder"><span>&#129518;</span><p>Select route and car to see estimate</p></div></div></div></div></section>
+
+<section class="section-pad" style="background:var(--off-white);"><div class="container"><div class="sec-head reveal"><div class="sec-label">Good to Know</div><h2 class="sec-title">Rental <span>Policies</span></h2></div><div class="policy-grid"><div class="policy-card reveal d1"><span>&#128336;</span><h4>Minimum 4 Hours</h4><p>Local: min 4 hrs / 40 km</p></div><div class="policy-card reveal d2"><span>&#9981;</span><h4>Fuel Included</h4><p>All prices include fuel</p></div><div class="policy-card reveal d3"><span>&#129523;</span><h4>Toll Extra</h4><p>Toll paid by customer</p></div><div class="policy-card reveal d1"><span>&#127761;</span><h4>Night Surcharge</h4><p>11 PM - 5 AM surcharge</p></div><div class="policy-card reveal d2"><span>&#128179;</span><h4>Pay After Trip</h4><p>No advance for local trips</p></div><div class="policy-card reveal d3"><span>&#10060;</span><h4>Free Cancel</h4><p>Cancel 2hrs before - free</p></div></div></div></section>
+
+<section style="background:linear-gradient(135deg,#0d1b2a,#1b2d4a);color:#fff;padding:52px 20px;text-align:center;"><div class="container"><h2 style="font-size:1.7rem;font-weight:800;margin-bottom:12px;">Ready to book your ride?</h2><p style="opacity:.7;margin-bottom:28px;">Call or WhatsApp - confirmed in minutes.</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;"><a href="tel:+919270599596" class="btn btn-orange btn-lg">+91-9270599596</a><a href="https://wa.me/919270599596?text=Hi+I+need+a+car" class="btn btn-wa btn-lg" target="_blank">WhatsApp Us</a></div></div></section>
+
+<div class="sticky-cta"><a href="tel:+919270599596" class="btn btn-orange btn-full">Call</a><a href="https://wa.me/919270599596" class="btn btn-wa btn-full" target="_blank">WhatsApp</a></div>
+
+<footer class="site-footer"><div class="container footer-top"><div class="footer-brand"><div class="footer-logo"><div class="logo-icon" style="width:44px;height:44px;border-radius:50%;overflow:hidden;"><img src="assets/logo.svg" alt="Logo" width="44" height="44"/></div><strong style="text-transform:uppercase;letter-spacing:1px;">SWARAJYA Tour &amp; Travels</strong></div><p>Nashik trusted car rental and tour partner since over a decade.</p><div class="footer-socials"><a class="social-btn" href="https://www.instagram.com/swarajya_tours_and_travel_?igsh=MWducHF0MjlibmY5Mg==" target="_blank" rel="noopener" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a class="social-btn" href="https://wa.me/919270599596" target="_blank">&#128172;</a><a class="social-btn" href="tel:+919270599596">&#128222;</a></div></div><div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="packages.html">Packages</a></li><li><a href="car-rental.html">Car Rental</a></li><li><a href="#availability">Availability</a></li><li><a href="#trackTrip">Track Trip</a></li></ul></div><div class="footer-col"><h4>Services</h4><ul><li><a href="packages.html#kumbh">Kumbh Packages</a></li><li><a href="packages.html#outdoor">Outdoor Tours</a></li><li><a href="packages.html#indoor">Local Sightseeing</a></li><li><a href="packages.html#oneside">One-Way Drops</a></li></ul></div><div class="footer-col"><h4>Contact</h4><div class="footer-contact-row">&#128222; <a href="tel:+919270599596">+91-9270599596</a></div><div class="footer-contact-row">&#128172; <a href="https://wa.me/919270599596" target="_blank">WhatsApp</a></div><div class="footer-contact-row">&#128205; Nashik, Maharashtra</div></div></div><div class="container footer-bottom"><span>&copy; 2025 SWARAJYA Tour &amp; Travels, Nashik.</span><a href="admin.html">Admin</a></div></footer>
+
+<script src="js/main.js"></script>
+<script>
+// Load prices from admin storage into the hardcoded pricing tables
+(function loadPrices(){
+  try {
+    const cars = JSON.parse(localStorage.getItem('st_cars') || '[]');
+    const dzire = cars.find(c => c.id === 'c1');
+    const innova = cars.find(c => c.id === 'c2');
+    // Dzire prices
+    if(dzire && dzire.pricing) {
+      const ids = ['dp0','dp1','dp2','dp3','dp4','dp5'];
+      dzire.pricing.forEach((r,i) => { const el=document.getElementById(ids[i]); if(el) el.textContent=r[1]; });
+    }
+    // Innova prices
+    if(innova && innova.pricing) {
+      const ids = ['ip0','ip1','ip2','ip3','ip4','ip5'];
+      innova.pricing.forEach((r,i) => { const el=document.getElementById(ids[i]); if(el) el.textContent=r[1]; });
+    }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>

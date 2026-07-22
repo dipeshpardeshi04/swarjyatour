@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d62828"/>
+      <stop offset="100%" stop-color="#f77f00"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe066"/>
+      <stop offset="100%" stop-color="#fcbf49"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer saffron circle -->
+  <circle cx="60" cy="60" r="58" fill="url(#bgGrad)"/>
+  <!-- Inner ring (gold) -->
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#fcbf49" stroke-width="1.5" opacity="0.5"/>
+  <!-- Innermost subtle ring -->
+  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+
+  <!-- Maharashtra simplified map shape (centered, stylized) -->
+  <path d="M38,44 L45,40 L55,38 L65,38 L74,41 L80,46 L82,53 L79,60
+           L82,66 L80,73 L74,79 L66,83 L60,90 L54,83 L46,79 L40,73
+           L36,65 L35,56 Z"
+        fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- Nashik location dot with pulse rings -->
+  <circle cx="54" cy="53" r="5.5" fill="#fcbf49" filter="url(#glow)"/>
+  <circle cx="54" cy="53" r="9" fill="none" stroke="#fcbf49" stroke-width="1" opacity="0.5"/>
+  <circle cx="54" cy="53" r="13" fill="none" stroke="#fcbf49" stroke-width="0.6" opacity="0.25"/>
+  <!-- Nashik dot center -->
+  <circle cx="54" cy="53" r="2.5" fill="#fff"/>
+
+  <!-- Om / Trident (trishul) symbol — pilgrimage essence -->
+  <g transform="translate(66,48) scale(0.55)" opacity="0.85">
+    <!-- center prong -->
+    <line x1="10" y1="22" x2="10" y2="2" stroke="#fcbf49" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- left prong -->
+    <path d="M10,10 Q4,6 4,2" fill="none" stroke="#fcbf49" stroke-width="2" stroke-linecap="round"/>
+    <!-- right prong -->
+    <path d="M10,10 Q16,6 16,2" fill="none" stroke="#fcbf49" stroke-width="2" stroke-linecap="round"/>
+    <!-- cross bar -->
+    <line x1="5" y1="14" x2="15" y2="14" stroke="#fcbf49" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- base oval -->
+    <ellipse cx="10" cy="23" rx="4" ry="1.5" fill="none" stroke="#fcbf49" stroke-width="1.5"/>
+  </g>
+
+  <!-- Stylized Ashoka-wheel style spokes at bottom center -->
+  <g transform="translate(60,75)" opacity="0.7">
+    <circle cx="0" cy="0" r="7" fill="none" stroke="#fcbf49" stroke-width="1.4"/>
+    <circle cx="0" cy="0" r="2" fill="#fcbf49"/>
+    <line x1="0" y1="-7" x2="0" y2="7" stroke="#fcbf49" stroke-width="1"/>
+    <line x1="-7" y1="0" x2="7" y2="0" stroke="#fcbf49" stroke-width="1"/>
+    <line x1="-5" y1="-5" x2="5" y2="5" stroke="#fcbf49" stroke-width="0.8"/>
+    <line x1="5" y1="-5" x2="-5" y2="5" stroke="#fcbf49" stroke-width="0.8"/>
+  </g>
+
+  <!-- Bottom arc text area -->
+  <path id="bottomArc" d="M 22,90 A 42,42 0 0,0 98,90" fill="none"/>
+  <text font-family="'Georgia',serif" font-size="7.5" font-weight="700" fill="rgba(255,255,255,0.9)" letter-spacing="1.5">
+    <textPath href="#bottomArc" startOffset="8%">NASHIK · MAHARASHTRA</textPath>
+  </text>
+
+  <!-- Top "S" — big styled letter -->
+  <text x="60" y="48" font-family="'Georgia',serif" font-size="20" font-weight="900"
+        fill="url(#goldGrad)" text-anchor="middle" filter="url(#glow)" letter-spacing="-1">S</text>
+
+  <!-- Small road icon under S -->
+  <path d="M52,55 L68,55 M56,57 L64,57" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
