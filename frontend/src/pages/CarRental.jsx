@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getCars } from '../api';
+import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../LanguageContext';
 import { lightboxState } from '../components/Lightbox';
 
@@ -17,9 +18,32 @@ function CarRental() {
   const [pax, setPax] = useState(2);
   const [fareEstimate, setFareEstimate] = useState(null);
 
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const typeFilter = queryParams.get('type');
+
   useEffect(() => {
-    getCars().then(data => setCars(data));
-  }, []);
+    getCars().then(data => {
+      if (typeFilter) {
+        const filterLower = typeFilter.toLowerCase();
+        const filtered = data.filter(car => {
+          const tags = Array.isArray(car.tags) ? car.tags : [];
+          const subLower = (car.sub || '').toLowerCase();
+          const carTypeLower = (car.carType || '').toLowerCase();
+
+          if (filterLower === 'tempo travel' && (tags.includes('Tempo Traveller') || tags.includes('Urbania') || subLower.includes('tempo travel') || carTypeLower === 'tempo travel')) return true;
+          if (filterLower === 'bus/mini' && (tags.includes('Bus') || subLower.includes('bus') || carTypeLower === 'bus/mini')) return true;
+          
+          return tags.some(tag => typeof tag === 'string' && tag.toLowerCase() === filterLower) || 
+                 subLower.includes(filterLower) || 
+                 carTypeLower === filterLower;
+        });
+        setCars(filtered);
+      } else {
+        setCars(data);
+      }
+    }).catch(err => console.error("Error fetching cars:", err));
+  }, [typeFilter]);
 
   const openImages = (images) => {
     if (images && images.length > 0) {
@@ -38,6 +62,9 @@ function CarRental() {
   const calculateFare = () => {
     if (!route || !selectedCar) return;
     
+    const carObj = cars.find(c => c.name === selectedCar);
+    if (!carObj) return;
+
     // Simulate calculation logic
     let distance = 0;
     if (route.includes('Mumbai')) distance = 170;
@@ -53,10 +80,45 @@ function CarRental() {
       return;
     }
 
-    const perKmRate = selectedCar.includes('Innova') ? 18 : 12;
-    const baseFare = distance * perKmRate;
-    const tollEst = route === 'Custom' ? 0 : 300;
+    let baseFare = 0;
+    let tollEst = route === 'Custom' ? 0 : 300;
+    let isFixedRate = false;
+
+    // 1. Try to find an exact or partial route match in the car's admin pricing table
+    const routeKeywords = route.replace('Nashik', '').replace('→', '').trim().toLowerCase();
     
+    if (route !== 'Custom' && carObj.pricing) {
+       for (const p of carObj.pricing) {
+          const tripType = (p[0] || '').toLowerCase();
+          if (tripType.includes(routeKeywords) || tripType.includes(route.toLowerCase())) {
+             const match = (p[1] || '').replace(/,/g, '').match(/\d+/);
+             if (match) {
+                baseFare = parseInt(match[0]);
+                tollEst = 0; // Assumed fixed rates are mostly inclusive or just provide a flat estimate
+                isFixedRate = true;
+                break;
+             }
+          }
+       }
+    }
+
+    // 2. If no fixed rate found for this route, calculate by distance
+    if (!isFixedRate) {
+        let perKmRate = 12; // absolute fallback
+        // Try to find a row containing "km" for rate
+        const kmRow = carObj.pricing?.find(p => p[0]?.toLowerCase().includes('km') || p[1]?.toLowerCase().includes('km'));
+        if (kmRow) {
+            const match = (kmRow[1] || kmRow[0]).replace(/,/g, '').match(/\d+/);
+            if (match) perKmRate = parseInt(match[0]);
+        } else if (carObj.pricing && carObj.pricing.length > 0) {
+            // fallback to first number found if no explicit km rate
+            const match = (carObj.pricing[0][1] || '').replace(/,/g, '').match(/\d+/);
+            if (match) perKmRate = parseInt(match[0]);
+        }
+        
+        baseFare = distance * perKmRate;
+    }
+
     setFareEstimate({
       base: baseFare,
       toll: tollEst,
@@ -84,7 +146,49 @@ function CarRental() {
         </div>
       </section>
 
-      <section className="hiw-section section-pad">
+      <section className="section-pad" id="cars" style={{background:'#fff'}}>
+        <div className="container">
+          <div className="sec-head reveal active">
+            <div className="sec-label">Our Fleet</div>
+            <h2 className="sec-title">Choose Your <span>Car</span></h2>
+            <p className="sec-sub">All AC, clean & well-maintained - driven by experienced local drivers</p>
+          </div>
+          <div className="car-grid">
+            {cars.map(car => (
+              <div key={car.id} className="car-card reveal active">
+                <div className="car-thumb" style={{position:'relative'}}>
+                  <img src={car.photos?.[0] || 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80'} alt={car.name} style={{width:'100%',height:'220px',objectFit:'cover'}} />
+                  <div style={{position:'absolute',top:'12px',left:'12px',background:'rgba(0,0,0,.6)',color:'#fff',padding:'4px 12px',borderRadius:'99px',fontSize:'.75rem',fontWeight:700,backdropFilter:'blur(4px)'}}>{car.sub?.split('•')[0]}</div>
+                </div>
+                <div className="car-info">
+                  <h3>{car.name}</h3>
+                  <p className="car-sub">{car.sub}</p>
+                  <p className="car-desc">{car.desc}</p>
+                  <div className="car-tags">
+                    {car.tags?.map((tag, i) => <span key={i} className="car-tag">{tag}</span>)}
+                  </div>
+                  <div>
+                    <table className="pricing-table">
+                      <thead><tr><th>Trip Type</th><th>Rate</th></tr></thead>
+                      <tbody>
+                        {car.pricing?.map((p, i) => (
+                          <tr key={i}><td>{p[0]}</td><td>{p[1]}</td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="car-btns">
+                    <a href={`https://wa.me/919270599596?text=Hi+I+want+to+book+${encodeURIComponent(car.name)}`} className="btn btn-wa btn-sm" target="_blank" rel="noreferrer">Book on WhatsApp</a>
+                    <a href="tel:+919270599596" className="btn btn-orange btn-sm">Call Now</a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="hiw-section section-pad" style={{background:'var(--off-white)'}}>
         <div className="container">
           <div className="sec-head reveal active">
             <div className="sec-label">Simple Process</div>
@@ -99,7 +203,7 @@ function CarRental() {
         </div>
       </section>
 
-      <section className="section-pad" id="availability" style={{background:'var(--off-white)'}}>
+      <section className="section-pad" id="availability" style={{background:'#fff'}}>
         <div className="container">
           <div className="sec-head reveal active">
             <div className="sec-label">Live Availability</div>
@@ -153,48 +257,6 @@ function CarRental() {
                 </div>
               )}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-pad" id="cars" style={{background:'#fff'}}>
-        <div className="container">
-          <div className="sec-head reveal active">
-            <div className="sec-label">Our Fleet</div>
-            <h2 className="sec-title">Choose Your <span>Car</span></h2>
-            <p className="sec-sub">All AC, clean & well-maintained - driven by experienced local drivers</p>
-          </div>
-          <div className="car-grid">
-            {cars.map(car => (
-              <div key={car.id} className="car-card reveal active">
-                <div className="car-thumb" style={{position:'relative'}}>
-                  <img src={car.photos?.[0] || 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80'} alt={car.name} style={{width:'100%',height:'220px',objectFit:'cover'}} />
-                  <div style={{position:'absolute',top:'12px',left:'12px',background:'rgba(0,0,0,.6)',color:'#fff',padding:'4px 12px',borderRadius:'99px',fontSize:'.75rem',fontWeight:700,backdropFilter:'blur(4px)'}}>{car.sub?.split('•')[0]}</div>
-                </div>
-                <div className="car-info">
-                  <h3>{car.name}</h3>
-                  <p className="car-sub">{car.sub}</p>
-                  <p className="car-desc">{car.desc}</p>
-                  <div className="car-tags">
-                    {car.tags?.map((tag, i) => <span key={i} className="car-tag">{tag}</span>)}
-                  </div>
-                  <div>
-                    <table className="pricing-table">
-                      <thead><tr><th>Trip Type</th><th>Rate</th></tr></thead>
-                      <tbody>
-                        {car.pricing?.map((p, i) => (
-                          <tr key={i}><td>{p[0]}</td><td>{p[1]}</td></tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <div className="car-btns">
-                    <a href={`https://wa.me/919270599596?text=Hi+I+want+to+book+${encodeURIComponent(car.name)}`} className="btn btn-wa btn-sm" target="_blank" rel="noreferrer">Book on WhatsApp</a>
-                    <a href="tel:+919270599596" className="btn btn-orange btn-sm">Call Now</a>
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

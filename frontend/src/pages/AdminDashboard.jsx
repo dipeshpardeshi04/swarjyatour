@@ -34,7 +34,7 @@ function AdminDashboard() {
   const [pkgModal, setPkgModal] = useState(false);
   const [editingCar, setEditingCar] = useState(null);
   const [editingPkg, setEditingPkg] = useState(null);
-  const [carForm, setCarForm] = useState({ name: '', sub: '', emoji: '🚗', gradient: '', tags: '', desc: '', pricing: 'Local (4 hrs/40 km)|₹700\nFull Day (8 hrs/80 km)|₹1,200\nNashik → Mumbai|₹2,800\nPer KM (extra)|₹12/km' });
+  const [carForm, setCarForm] = useState({ name: '', sub: '', type: '', emoji: '🚗', gradient: '', tags: '', desc: '', pricing: 'Local (4 hrs/40 km)|₹700\nFull Day (8 hrs/80 km)|₹1,200\nNashik → Mumbai|₹2,800\nPer KM (extra)|₹12/km' });
   const [pkgForm, setPkgForm] = useState({ name: '', cat: '', emoji: '', badge: '', duration: '', capacity: '', price: '₹ ', gradient: '', desc: '', includes: '' });
 
   const showToast = (msg) => {
@@ -79,13 +79,13 @@ function AdminDashboard() {
     if (car) {
       setEditingCar(car);
       setCarForm({
-        name: car.name, sub: car.sub, emoji: car.emoji,
+        name: car.name, sub: car.sub, type: car.carType || '', emoji: car.emoji,
         gradient: car.gradient, tags: (car.tags || []).join(', '),
         desc: car.desc, pricing: (car.pricing || []).map(p => p.join('|')).join('\n')
       });
     } else {
       setEditingCar(null);
-      setCarForm({ name: '', sub: '', emoji: '🚗', gradient: 'linear-gradient(135deg,#2c3e50,#3d5a80)', tags: '', desc: '', pricing: 'Local (4 hrs/40 km)|₹700\nFull Day (8 hrs/80 km)|₹1,200\nNashik → Mumbai|₹2,800\nPer KM (extra)|₹12/km' });
+      setCarForm({ name: '', sub: '', type: '', emoji: '🚗', gradient: 'linear-gradient(135deg,#2c3e50,#3d5a80)', tags: '', desc: '', pricing: 'Local (4 hrs/40 km)|₹700\nFull Day (8 hrs/80 km)|₹1,200\nNashik → Mumbai|₹2,800\nPer KM (extra)|₹12/km' });
     }
     setCarModal(true);
   };
@@ -93,9 +93,13 @@ function AdminDashboard() {
   const saveCar = async (e) => {
     e.preventDefault();
     const pricingRows = carForm.pricing.split('\n').filter(Boolean).map(r => r.split('|').map(s => s.trim()));
+    const tagsArray = carForm.tags.split(',').map(t => t.trim()).filter(Boolean);
+    if (carForm.type && !tagsArray.includes(carForm.type)) {
+      tagsArray.push(carForm.type);
+    }
     const carData = {
-      name: carForm.name, sub: carForm.sub, emoji: carForm.emoji,
-      gradient: carForm.gradient, tags: carForm.tags.split(',').map(t => t.trim()).filter(Boolean),
+      name: carForm.name, sub: carForm.sub, carType: carForm.type, emoji: carForm.emoji,
+      gradient: carForm.gradient, tags: tagsArray,
       desc: carForm.desc, pricing: pricingRows, photos: editingCar?.photos || []
     };
     if (editingCar) {
@@ -571,6 +575,16 @@ function AdminDashboard() {
                     <option value="Mahindra XUV700 Premium SUV" />
                     <option value="Toyota Fortuner Luxury SUV" />
                   </datalist></div>
+                  <div className="form-group"><label>Car Type *</label>
+                    <select value={carForm.type} onChange={e => setCarForm({...carForm, type: e.target.value})} required>
+                      <option value="">Select Type</option>
+                      <option value="Sedan">Sedan</option>
+                      <option value="MUV">MUV</option>
+                      <option value="SUV">SUV</option>
+                      <option value="Tempo Travel">Tempo Travel</option>
+                      <option value="Bus/Mini">Bus/Mini</option>
+                    </select>
+                  </div>
                   <div className="form-group"><label>Subtitle</label><input type="text" value={carForm.sub} onChange={e => setCarForm({...carForm, sub: e.target.value})} placeholder="e.g. Sedan • AC • 4+1 Seater" /></div>
                   
                   

@@ -6,13 +6,12 @@ function QuickSearch() {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const [service, setService] = useState('');
-  const [dest, setDest] = useState('');
-  const [date, setDate] = useState('');
+  const [carType, setCarType] = useState('');
 
   const quickSearch = () => {
     // Basic navigation or filtering simulation
-    if (service === 'Car Rental') {
-      navigate('/car-rental');
+    if (service === 'Car Rental' || carType !== '') {
+      navigate(`/car-rental${carType ? `?type=${encodeURIComponent(carType)}` : ''}`);
     } else {
       navigate('/packages');
     }
@@ -23,7 +22,7 @@ function QuickSearch() {
       <div className="container">
         <div className="search-card">
           <div className="search-field">
-            <label>{t('search_lbl_service')}</label>
+            <label>Service type</label>
             <select value={service} onChange={e => setService(e.target.value)}>
               <option value="">{t('search_opt_all')}</option>
               <option value="Kumbh Mela Package">{t('search_opt_kumbh')}</option>
@@ -34,12 +33,15 @@ function QuickSearch() {
             </select>
           </div>
           <div className="search-field">
-            <label>{t('search_lbl_dest')}</label>
-            <input type="text" value={dest} onChange={e => setDest(e.target.value)} placeholder="e.g. Shirdi, Saputara..." />
-          </div>
-          <div className="search-field">
-            <label>{t('search_lbl_date')}</label>
-            <input type="date" value={date} onChange={e => setDate(e.target.value)} />
+            <label>Car type</label>
+            <select value={carType} onChange={e => setCarType(e.target.value)}>
+              <option value="">All Cars</option>
+              <option value="Sedan">Sedan</option>
+              <option value="MUV">MUV</option>
+              <option value="SUV">SUV</option>
+              <option value="Tempo Travel">Tempo Travel</option>
+              <option value="Bus/Mini">Bus/Mini</option>
+            </select>
           </div>
           <button className="btn btn-red btn-lg" onClick={quickSearch} style={{alignSelf:'flex-end'}}>{t('btn_search')}</button>
         </div>
