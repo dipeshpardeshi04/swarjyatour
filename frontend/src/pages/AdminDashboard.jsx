@@ -34,7 +34,7 @@ function AdminDashboard() {
   const [pkgModal, setPkgModal] = useState(false);
   const [editingCar, setEditingCar] = useState(null);
   const [editingPkg, setEditingPkg] = useState(null);
-  const [carForm, setCarForm] = useState({ name: '', sub: '', type: '', emoji: '🚗', gradient: '', tags: '', desc: '', pricing: 'Local (4 hrs/40 km)|₹700\nFull Day (8 hrs/80 km)|₹1,200\nNashik → Mumbai|₹2,800\nPer KM (extra)|₹12/km' });
+  const [carForm, setCarForm] = useState({ name: '', sub: '', type: '', emoji: '🚗', gradient: '', tags: '', desc: '', pricing: 'Local (4 hrs/40 km)|₹700\nFull Day (8 hrs/80 km)|₹1,200\nNashik → Mumbai|₹2,800\nPer KM (extra)|₹12/km', imageStr: '' });
   const [pkgForm, setPkgForm] = useState({ name: '', cat: '', emoji: '', badge: '', duration: '', capacity: '', price: '₹ ', gradient: '', desc: '', includes: '' });
 
   const showToast = (msg) => {
@@ -81,13 +81,25 @@ function AdminDashboard() {
       setCarForm({
         name: car.name, sub: car.sub, type: car.carType || '', emoji: car.emoji,
         gradient: car.gradient, tags: (car.tags || []).join(', '),
-        desc: car.desc, pricing: (car.pricing || []).map(p => p.join('|')).join('\n')
+        desc: car.desc, pricing: (car.pricing || []).map(p => p.join('|')).join('\n'),
+        imageStr: ''
       });
     } else {
       setEditingCar(null);
-      setCarForm({ name: '', sub: '', type: '', emoji: '🚗', gradient: 'linear-gradient(135deg,#2c3e50,#3d5a80)', tags: '', desc: '', pricing: 'Local (4 hrs/40 km)|₹700\nFull Day (8 hrs/80 km)|₹1,200\nNashik → Mumbai|₹2,800\nPer KM (extra)|₹12/km' });
+      setCarForm({ name: '', sub: '', type: '', emoji: '🚗', gradient: 'linear-gradient(135deg,#2c3e50,#3d5a80)', tags: '', desc: '', pricing: 'Local (4 hrs/40 km)|₹700\nFull Day (8 hrs/80 km)|₹1,200\nNashik → Mumbai|₹2,800\nPer KM (extra)|₹12/km', imageStr: '' });
     }
     setCarModal(true);
+  };
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setCarForm(prev => ({ ...prev, imageStr: reader.result }));
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   const saveCar = async (e) => {
@@ -100,7 +112,8 @@ function AdminDashboard() {
     const carData = {
       name: carForm.name, sub: carForm.sub, carType: carForm.type, emoji: carForm.emoji,
       gradient: carForm.gradient, tags: tagsArray,
-      desc: carForm.desc, pricing: pricingRows, photos: editingCar?.photos || []
+      desc: carForm.desc, pricing: pricingRows, photos: editingCar?.photos || [],
+      imageStr: carForm.imageStr
     };
     if (editingCar) {
       await updateCar(editingCar.id, carData);
@@ -590,6 +603,15 @@ function AdminDashboard() {
                   
                   <div className="form-group form-group-full"><label>Features / Tags <span className="hint">(comma separated)</span></label><input type="text" value={carForm.tags} onChange={e => setCarForm({...carForm, tags: e.target.value})} placeholder="AC, 4 Seater, Sedan, GPS" /></div>
                   <div className="form-group form-group-full"><label>Description</label><textarea value={carForm.desc} onChange={e => setCarForm({...carForm, desc: e.target.value})} rows="2" placeholder="Brief description..."></textarea></div>
+                  <div className="form-group form-group-full">
+                    <label>Car Image <span className="hint">(Optional - max 10MB)</span></label>
+                    <input type="file" accept="image/*" onChange={handleImageUpload} />
+                    {carForm.imageStr ? (
+                      <img src={carForm.imageStr} alt="Preview" style={{height:'100px', objectFit:'contain', marginTop:'10px', borderRadius:'8px'}} />
+                    ) : editingCar && editingCar.photos && editingCar.photos.length > 0 ? (
+                      <img src={editingCar.photos[0]} alt="Current" style={{height:'100px', objectFit:'contain', marginTop:'10px', borderRadius:'8px'}} />
+                    ) : null}
+                  </div>
                 </div>
               </div>
               <div className="modal-section"><div className="modal-section-title" style={{display:'flex', alignItems:'center', gap:'8px'}}><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Pricing <span className="hint">(one row per line: Label|Price)</span></div>

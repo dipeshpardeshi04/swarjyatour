@@ -51,6 +51,24 @@ function CarRental() {
     }
   };
 
+  const generateWhatsAppMessage = (car) => {
+    let msg = `Hello Swarajya Tours & Travels,\n\nI am interested in booking a vehicle with you. Here are the details:\n\n🚗 *Vehicle:* ${car.name}\n💺 *Specifications:* ${car.sub || 'N/A'}`;
+    
+    if (route && (selectedCar === car.name || !selectedCar)) {
+      if (pax) msg += `\n👥 *Passengers:* ${pax}`;
+      if (selectedCar === car.name && fareEstimate) {
+         msg += `\n💰 *System Estimated Fare:* ₹${fareEstimate.total.toLocaleString()}`;
+      }
+    } 
+    
+    if (selectedDate) {
+      msg += `\n📅 *Preferred Date:* ${selectedDate}`;
+    }
+    
+    msg += `\n\nPlease let me know if this is available and how we can proceed with the booking.\n\nThank you!`;
+    return encodeURIComponent(msg);
+  };
+
   const handleTrack = () => {
     if (trackPhone.length < 10) {
       setTrackResult('Error: Please enter a valid 10-digit number.');
@@ -178,7 +196,7 @@ function CarRental() {
                     </table>
                   </div>
                   <div className="car-btns">
-                    <a href={`https://wa.me/919270599596?text=Hi+I+want+to+book+${encodeURIComponent(car.name)}`} className="btn btn-wa btn-sm" target="_blank" rel="noreferrer">Book on WhatsApp</a>
+                    <a href={`https://wa.me/919270599596?text=${generateWhatsAppMessage(car)}`} className="btn btn-wa btn-sm" target="_blank" rel="noreferrer">Book on WhatsApp</a>
                     <a href="tel:+919270599596" className="btn btn-orange btn-sm">Call Now</a>
                   </div>
                 </div>

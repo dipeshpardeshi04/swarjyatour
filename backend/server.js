@@ -3,12 +3,19 @@ const cors = require('cors');
 require('dotenv').config();
 
 const { Car, Package, Enquiry } = require('./database');
+const cloudinary = require('cloudinary').v2;
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET
+});
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(cors());
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: '50mb' }));
 
 // ========================
 // CARS API
@@ -24,10 +31,20 @@ app.get('/api/cars', async (req, res) => {
 
 app.post('/api/cars', async (req, res) => {
   try {
-    const { name, sub, emoji, gradient, tags, pricing, desc, photos } = req.body;
+    const { name, sub, emoji, gradient, tags, pricing, desc, photos, imageStr } = req.body;
     const id = 'c_' + Date.now();
+    
+    let finalPhotos = photos || [];
+    if (imageStr) {
+      const uploadRes = await cloudinary.uploader.upload(imageStr, {
+        folder: "swarajya_cars",
+        transformation: [{ width: 800, crop: "limit" }, { quality: "auto", fetch_format: "auto" }]
+      });
+      finalPhotos = [uploadRes.secure_url];
+    }
+
     await Car.create({
-      id, name, sub, emoji, gradient, tags: tags || [], pricing: pricing || [], desc, photos: photos || []
+      id, name, sub, emoji, gradient, tags: tags || [], pricing: pricing || [], desc, photos: finalPhotos
     });
     res.json({ success: true, id });
   } catch (err) {
@@ -37,9 +54,19 @@ app.post('/api/cars', async (req, res) => {
 
 app.put('/api/cars/:id', async (req, res) => {
   try {
-    const { name, sub, emoji, gradient, tags, pricing, desc, photos } = req.body;
+    const { name, sub, emoji, gradient, tags, pricing, desc, photos, imageStr } = req.body;
+    
+    let finalPhotos = photos || [];
+    if (imageStr) {
+      const uploadRes = await cloudinary.uploader.upload(imageStr, {
+        folder: "swarajya_cars",
+        transformation: [{ width: 800, crop: "limit" }, { quality: "auto", fetch_format: "auto" }]
+      });
+      finalPhotos = [uploadRes.secure_url];
+    }
+
     await Car.findOneAndUpdate({ id: req.params.id }, {
-      name, sub, emoji, gradient, tags: tags || [], pricing: pricing || [], desc, photos: photos || []
+      name, sub, emoji, gradient, tags: tags || [], pricing: pricing || [], desc, photos: finalPhotos
     });
     res.json({ success: true });
   } catch (err) {
