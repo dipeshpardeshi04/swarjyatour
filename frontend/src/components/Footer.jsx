@@ -11,7 +11,7 @@ function Footer() {
         <div className="footer-brand">
           <div className="footer-logo">
             <div className="logo-icon"><img src="/assets/logo.png" alt="Logo" width="44" height="44" /></div>
-            <strong style={{textTransform:'uppercase',letterSpacing:'1px'}}>SWARAJYA Tour &amp; Travels</strong>
+            <strong style={{textTransform:'uppercase',letterSpacing:'1px'}}>SWARAJYA Tours &amp; Travels</strong>
           </div>
           <p>{t('footer_desc')}</p>
           <div className="footer-socials">
