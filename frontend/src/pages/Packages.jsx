@@ -8,6 +8,11 @@ function Packages() {
   const [packages, setPackages] = useState([]);
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
+  const [selectedOptions, setSelectedOptions] = useState({});
+
+  const handleOptionChange = (pkgId, index) => {
+    setSelectedOptions(prev => ({ ...prev, [pkgId]: index }));
+  };
 
   useEffect(() => {
     getPackages().then(data => setPackages(data));
@@ -108,10 +113,26 @@ function Packages() {
                     </div>
                   )}
 
-                  <div className="pkg-price-row">
+                  <div className="pkg-price-row" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
+                    {pkg.priceOptions && pkg.priceOptions.length > 0 && (
+                      <select 
+                        className="pkg-price-select" 
+                        style={{ marginBottom: '8px', padding: '4px', borderRadius: '4px', border: '1px solid #ccc', fontSize: '13px' }}
+                        value={selectedOptions[pkg.id] || 0}
+                        onChange={(e) => handleOptionChange(pkg.id, e.target.value)}
+                      >
+                        {pkg.priceOptions.map((opt, i) => (
+                          <option key={i} value={i}>{opt.label}</option>
+                        ))}
+                      </select>
+                    )}
                     <div className="pkg-price-box">
                       <span className="pkg-price-lbl">{t('pkg_starting') || 'Starting'}</span>
-                      <div className="pkg-price">{pkg.price}</div>
+                      <div className="pkg-price" style={{ whiteSpace: 'pre-line' }}>
+                        {pkg.priceOptions && pkg.priceOptions.length > 0 
+                          ? pkg.priceOptions[selectedOptions[pkg.id] || 0].price 
+                          : pkg.price}
+                      </div>
                     </div>
                     <div className="pkg-actions">
                       <a href={`https://wa.me/919270599596?text=Hi+I+want+to+book+${encodeURIComponent(pkg.name)}`} className="btn btn-wa btn-sm" target="_blank" rel="noreferrer">

@@ -18,12 +18,12 @@ const DEFAULT_CARS=[
   {id:'c2',name:'Toyota Innova Crysta',sub:'MUV • AC • 6+1 Seater',emoji:'🚙',photos:[],gradient:'linear-gradient(135deg,#4a1942,#7b2d6e)',tags:['AC','6 Seater','MUV','Premium','Extra Luggage'],desc:'Best for groups. Premium MUV with extra legroom, luggage space and comfort.',pricing:[['Local (4 hrs/40 km)','₹1,200'],['Full Day (8 hrs/80 km)','₹2,000'],['Nashik → Mumbai','₹4,500'],['Nashik → Shirdi','₹2,500'],['Nashik → Pune','₹4,200'],['Per KM (extra)','₹18/km']]}
 ];
 const DEFAULT_PKGS=[
-  {id:'p1',cat:'kumbh',name:'Kumbh Mela Pilgrim Welcome Package',emoji:'🔱',badge:'Kumbh Special',duration:'Full Day (10–12 hrs)',capacity:'Up to 6 people',price:'₹2,500',gradient:'linear-gradient(135deg,#7b0d1e,#d62828)',desc:'Airport/railway pickup, ghat darshan, Trimbakeshwar temple, return drop.',includes:'AC car,Experienced driver,All major ghats,Trimbakeshwar darshan',photos:[]},
+  {id:'p1',cat:'kumbh',name:'Kumbh Mela Pilgrim Welcome Package',emoji:'🔱',badge:'Kumbh Special',duration:'Full Day (10–12 hrs)',capacity:'Up to 6 people',priceOptions: [{label: 'For 1 Day', price: '\n• Sedan: ₹3,500\n• SUV: ₹4,000\n• XUV: ₹5,500'}, {label: 'For 2 Days', price: '\n• Sedan: ₹8000-7500\n• SUV: ₹9500\n• XUV: ₹14000'}], price:'\n• Sedan: ₹3,500\n• SUV: ₹4,000\n• XUV: ₹5,500',gradient:'linear-gradient(135deg,#7b0d1e,#d62828)',desc:'Airport/railway pickup, ghat darshan, Trimbakeshwar temple, return drop.',includes:'AC car,Experienced driver,All major ghats,Trimbakeshwar darshan',photos:[]},
+  {id:'p3',cat:'outdoor',name:'Nashik to Shirdi and Shani Shingnapur',emoji:'🕌',badge:'Pilgrimage',duration:'10–12 hrs',capacity:'Up to 6 people',price:'\n• Sedan: ₹4,500\n• SUV: ₹5500\n• XUV: ₹7,500',gradient:'linear-gradient(135deg,#1a5276,#2e86c1)',desc:'Full day Shirdi darshan — Sai Baba temple, Dwarkamai, Chavadi, Shani Shingnapur optional.',includes:'AC car,Driver,Return trip,Shani Shingnapur add-on',photos:[]},
+  {id:'p4',cat:'outdoor',name:'Saputara Hill Station Day Trip',emoji:'⛰️',badge:'Nature',duration:'10–12 hrs',capacity:'Up to 6 people',price:'\n• Sedan: ₹3,800\n• SUV: ₹4,999\n• XUV: ₹6,500',gradient:'linear-gradient(135deg,#1e8449,#27ae60)',desc:'Saputara lake, sunrise point, garden, tribal museum.',includes:'AC car,Scenic mountain route,Flexible stops,Return',photos:[]},
+  {id:'p5',cat:'outdoor',name:'Nashik Wine Country Tour',emoji:'🍷',badge:'Experience',duration:'Half or Full Day',capacity:'Up to 6 people',price:'\n• Sedan: ₹2,200\n• SUV: ₹2,800\n• XUV: ₹4,000',gradient:'linear-gradient(135deg,#6c3483,#9b59b6)',desc:"Visit Sula Vineyards, York Winery, Fratelli Wines.",includes:'AC car,Multiple winery visits,Custom timing',photos:[]},
+  {id:'p6',cat:'outdoor',name:'Waterfalls & Trekking Day Trip',emoji:'💧',badge:'Trekking',duration:'8–10 hrs',capacity:'Up to 6 people',price:'\n• Sedan: ₹2,800\n• SUV: ₹3,800\n• XUV: ₹5,500',gradient:'linear-gradient(135deg,#0d7377,#14a085)',desc:'Dugarwadi waterfall, Anjaneri trek, Brahmagiri or Kalsubai.',includes:'AC car,Multiple spots,Local guide knowledge,Return',photos:[]},
   {id:'p2',cat:'kumbh',name:'Multi-Day Kumbh Mela Package',emoji:'🛕',badge:'Kumbh Special',duration:'2–3 Days',capacity:'Up to 6 people',price:'₹5,500',gradient:'linear-gradient(135deg,#922b21,#e74c3c)',desc:'Daily ghat visits, Trimbakeshwar puja, Nashik darshan, accommodation assistance.',includes:'Daily pickup/drop,All ghats,Accommodation help,Flexible timing',photos:[]},
-  {id:'p3',cat:'outdoor',name:'Nashik to Shirdi One-Day Tour',emoji:'🕌',badge:'Pilgrimage',duration:'10–12 hrs',capacity:'Up to 6 people',price:'₹3,000',gradient:'linear-gradient(135deg,#1a5276,#2e86c1)',desc:'Full day Shirdi darshan — Sai Baba temple, Dwarkamai, Chavadi, Shani Shingnapur optional.',includes:'AC car,Driver,Return trip,Shani Shingnapur add-on',photos:[]},
-  {id:'p4',cat:'outdoor',name:'Saputara Hill Station Day Trip',emoji:'⛰️',badge:'Nature',duration:'10–12 hrs',capacity:'Up to 6 people',price:'₹3,500',gradient:'linear-gradient(135deg,#1e8449,#27ae60)',desc:'Saputara lake, sunrise point, garden, tribal museum.',includes:'AC car,Scenic mountain route,Flexible stops,Return',photos:[]},
-  {id:'p5',cat:'outdoor',name:'Nashik Wine Country Tour',emoji:'🍷',badge:'Experience',duration:'Half or Full Day',capacity:'Up to 6 people',price:'₹1,800',gradient:'linear-gradient(135deg,#6c3483,#9b59b6)',desc:"Visit Sula Vineyards, York Winery, Fratelli Wines.",includes:'AC car,Multiple winery visits,Custom timing',photos:[]},
-  {id:'p6',cat:'outdoor',name:'Waterfalls & Trekking Day Trip',emoji:'💧',badge:'Trekking',duration:'8–10 hrs',capacity:'Up to 6 people',price:'₹2,200',gradient:'linear-gradient(135deg,#0d7377,#14a085)',desc:'Dugarwadi waterfall, Anjaneri trek, Brahmagiri or Kalsubai.',includes:'AC car,Multiple spots,Local guide knowledge,Return',photos:[]},
   {id:'p7',cat:'indoor',name:'Nashik Heritage & Temple Tour',emoji:'🏛️',badge:'Local Tour',duration:'6–8 hrs',capacity:'Up to 6 people',price:'₹1,500',gradient:'linear-gradient(135deg,#7d6608,#d4ac0d)',desc:'Ramkund, Kalaram Temple, Coin Museum, Pandav Leni caves, Muktidham.',includes:'AC car,All key temples,Heritage sites,Flexible itinerary',photos:[]},
   {id:'p8',cat:'indoor',name:'Trimbakeshwar Darshan',emoji:'🛕',badge:'Pilgrimage',duration:'4–5 hrs',capacity:'Up to 6 people',price:'₹1,200',gradient:'linear-gradient(135deg,#784212,#ca6f1e)',desc:'Trimbakeshwar Jyotirlinga, Brahmagiri hill, Godavari source.',includes:'AC car,28 km from Nashik,Return included,Early morning available',photos:[]},
   {id:'p9',cat:'oneside',name:'Nashik → Mumbai Drop',emoji:'🚌',badge:'One-Way',duration:'~3 hrs',capacity:'',price:'₹2,800',gradient:'linear-gradient(135deg,#1a1a2e,#16213e)',desc:'AC cab Nashik to Mumbai (170 km). Door-to-door service.',includes:'AC car,Toll included,Luggage space,Any time pickup',photos:[]},
@@ -341,7 +341,7 @@ const TRANSLATIONS = {
     pkg_p2_capacity: "Up to 6 people",
     pkg_p2_badge: "Kumbh Special",
     pkg_p2_includes: "Daily pickup/drop,All ghats,Accommodation help,Flexible timing",
-    pkg_p3_name: "Nashik to Shirdi One-Day Tour",
+    pkg_p3_name: "Nashik to Shirdi and Shani Shingnapur",
     pkg_p3_desc: "Full day Shirdi darshan — Sai Baba temple, Dwarkamai, Chavadi, Shani Shingnapur optional.",
     pkg_p3_duration: "10–12 hrs",
     pkg_p3_capacity: "Up to 6 people",
@@ -1273,6 +1273,13 @@ if(packagesGrid){
       const enquireText = getTranslation('btn_enquire', curLang) || '💬 Enquire';
       const callText = getTranslation('btn_call', curLang) || '📞 Call';
       
+      let priceDropdown = '';
+      if (p.priceOptions && p.priceOptions.length > 0) {
+        const optionsData = encodeURIComponent(JSON.stringify(p.priceOptions));
+        const optionsHtml = p.priceOptions.map((opt, i) => `<option value="${i}">${opt.label}</option>`).join('');
+        priceDropdown = `<select class="pkg-price-select" style="margin-bottom:8px; padding:4px; border-radius:4px; border:1px solid #ccc; font-size:13px;" onchange="const opts = JSON.parse(decodeURIComponent('${optionsData}')); this.nextElementSibling.innerText = '${startingText}\\n' + opts[this.value].price;">${optionsHtml}</select>`;
+      }
+
       return `<div class="pkg-card reveal" data-pkgid="${p.id}">
         ${thumb}
         <div class="pkg-body">
@@ -1280,7 +1287,10 @@ if(packagesGrid){
           <h3>${name}</h3>
           <p>${desc}</p>
           <div class="pkg-meta">${duration?`<span>⏱ ${duration}</span>`:''}${capacity?`<span>👥 ${capacity}</span>`:''}</div>
-          <div class="pkg-price-row"><span class="pkg-price">${startingText} ${p.price}</span></div>
+          <div class="pkg-price-row" style="flex-direction:column; align-items:flex-start;">
+            ${priceDropdown}
+            <span class="pkg-price">${startingText} ${p.price}</span>
+          </div>
           ${incTrans?`<div class="pkg-includes">${incTrans}</div>`:''}
           <div class="pkg-card-btns">
             <a href="https://wa.me/919270599596?text=${waText}" class="btn btn-red btn-sm" target="_blank">${enquireText}</a>

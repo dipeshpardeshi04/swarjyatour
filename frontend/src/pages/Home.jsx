@@ -12,6 +12,11 @@ import EnquirySection from '../components/EnquirySection';
 function Home() {
   const { t } = useLanguage();
   const [packages, setPackages] = useState([]);
+  const [selectedOptions, setSelectedOptions] = useState({});
+
+  const handleOptionChange = (pkgId, index) => {
+    setSelectedOptions(prev => ({ ...prev, [pkgId]: index }));
+  };
 
   useEffect(() => {
     getPackages().then(data => setPackages(data.slice(0, 6))); // Show 6 packages
@@ -69,9 +74,21 @@ function Home() {
                   </div>
                   <p className="pkg-desc">{pkg.desc}</p>
                   <div className="pkg-footer" style={{marginTop:'auto', paddingTop:'16px'}}>
+                    {pkg.priceOptions && pkg.priceOptions.length > 0 && (
+                      <select 
+                        className="pkg-price-select" 
+                        style={{ marginBottom: '8px', padding: '4px', borderRadius: '4px', border: '1px solid #ccc', fontSize: '13px', width: '100%' }}
+                        value={selectedOptions[pkg.id] || 0}
+                        onChange={(e) => handleOptionChange(pkg.id, e.target.value)}
+                      >
+                        {pkg.priceOptions.map((opt, i) => (
+                          <option key={i} value={i}>{opt.label}</option>
+                        ))}
+                      </select>
+                    )}
                     <div className="pkg-price-tag" style={{display:'flex', flexDirection:'column'}}>
                       <span className="lbl" style={{fontSize:'.75rem', color:'var(--text3)', fontWeight:600, textTransform:'uppercase', letterSpacing:'1px'}}>{t('pkg_starting') || 'Starting'}</span>
-                      <span className="val" style={{fontSize:'1.35rem', fontWeight:800, color:'var(--red)'}}>{pkg.price}</span>
+                      <span className="val" style={{fontSize:'1.05rem', fontWeight:800, color:'var(--red)', whiteSpace: 'pre-line'}}>{pkg.priceOptions && pkg.priceOptions.length > 0 ? pkg.priceOptions[selectedOptions[pkg.id] || 0].price : pkg.price}</span>
                     </div>
                   </div>
                 </div>

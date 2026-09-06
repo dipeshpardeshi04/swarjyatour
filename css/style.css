@@ -347,7 +347,7 @@ input, select, textarea { font-family: var(--font); }
 .pkg-body > p { font-size:.83rem; color:var(--text2); line-height:1.6; margin-bottom:10px; flex:1; }
 .pkg-meta { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
 .pkg-meta span { font-size:.76rem; color:var(--text3); }
-.pkg-price { font-size:1.05rem; font-weight:800; color:var(--red); margin-bottom:10px; }
+.pkg-price { font-size:1.05rem; font-weight:800; color:var(--red); margin-bottom:10px; white-space: pre-line; line-height: 1.5; text-align: left; }
 .pkg-includes { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px; }
 .pkg-inc-chip { font-size:.72rem; color:var(--text2); background:var(--light); padding:3px 9px; border-radius:var(--rpill); }
 .pkg-card-btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; }
