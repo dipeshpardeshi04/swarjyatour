@@ -42,7 +42,7 @@ function Header() {
         <div className="container header-inner">
           <Link to="/" className="logo" aria-label="Swarajya Tours & Travels Home">
             <div className="logo-icon">
-              <img src="/assets/logo.svg" alt="Swarajya Travels Logo" width="52" height="52"/>
+              <img src="/assets/logo.png" alt="Swarajya Travels Logo" width="52" height="52"/>
             </div>
             <div className="logo-text"><strong style={{textTransform:'uppercase',letterSpacing:'1px'}}>SWARAJYA</strong><small>Tours &amp; Travels · Nashik</small></div>
           </Link>
