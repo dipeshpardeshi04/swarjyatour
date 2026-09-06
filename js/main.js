@@ -1290,6 +1290,7 @@ if(packagesGrid){
           <div class="pkg-price-row" style="flex-direction:column; align-items:flex-start;">
             ${priceDropdown}
             <span class="pkg-price">${startingText} ${p.price}</span>
+            <span style="font-size: 0.75rem; color: var(--text3); font-style: italic; margin-top: 4px;">*Excludes tolls &amp; parking - Extra Charges</span>
           </div>
           ${incTrans?`<div class="pkg-includes">${incTrans}</div>`:''}
           <div class="pkg-card-btns">

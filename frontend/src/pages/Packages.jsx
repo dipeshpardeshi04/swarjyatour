@@ -133,6 +133,7 @@ function Packages() {
                           ? pkg.priceOptions[selectedOptions[pkg.id] || 0].price 
                           : pkg.price}
                       </div>
+                      <span style={{fontSize: '0.75rem', color: 'var(--text3)', fontStyle: 'italic', marginTop: '4px', display: 'block'}}>*Excludes tolls & parking - Extra Charges</span>
                     </div>
                     <div className="pkg-actions">
                       <a href={`https://wa.me/919270599596?text=Hi+I+want+to+book+${encodeURIComponent(pkg.name)}`} className="btn btn-wa btn-sm" target="_blank" rel="noreferrer">

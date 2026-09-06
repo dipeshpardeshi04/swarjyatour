@@ -89,6 +89,7 @@ function Home() {
                     <div className="pkg-price-tag" style={{display:'flex', flexDirection:'column'}}>
                       <span className="lbl" style={{fontSize:'.75rem', color:'var(--text3)', fontWeight:600, textTransform:'uppercase', letterSpacing:'1px'}}>{t('pkg_starting') || 'Starting'}</span>
                       <span className="val" style={{fontSize:'1.05rem', fontWeight:800, color:'var(--red)', whiteSpace: 'pre-line'}}>{pkg.priceOptions && pkg.priceOptions.length > 0 ? pkg.priceOptions[selectedOptions[pkg.id] || 0].price : pkg.price}</span>
+                      <span style={{fontSize: '0.7rem', color: 'var(--text3)', fontStyle: 'italic', marginTop: '4px'}}>*Excludes tolls & parking - Extra Charges</span>
                     </div>
                   </div>
                 </div>
