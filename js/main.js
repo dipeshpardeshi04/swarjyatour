@@ -1736,4 +1736,85 @@ window.siteAdminLogout=function(){
 if(sessionStorage.getItem('st_site_admin')==='1')window.siteAdminLogin&&(()=>{document.getElementById('siteAdminPass')&&(document.getElementById('siteAdminPass').value=ADMIN_PASS);window.siteAdminLogin();})();
 const fab=document.getElementById('adminFab');if(fab)fab.addEventListener('click',window.toggleAdminPanel);
 
+/* ⭐ REVIEWS LOGIC ⭐ */
+const reviewForm = document.getElementById('reviewForm');
+if(reviewForm){
+  reviewForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = reviewForm.querySelector('button[type="submit"]');
+    const ogText = btn.textContent;
+    btn.textContent = 'Submitting...';
+    btn.disabled = true;
+
+    try {
+      // NOTE: Should use same base URL strategy as other API calls, assuming /api or localhost
+      const res = await fetch('http://localhost:3001/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          author: document.getElementById('revName').value,
+          tour: document.getElementById('revTour').value,
+          rating: document.getElementById('revRating').value,
+          text: document.getElementById('revText').value
+        })
+      });
+      const data = await res.json();
+      if(data.success) {
+        showSiteToast('Review submitted successfully!', 'green');
+        document.getElementById('reviewModal').classList.remove('active');
+        reviewForm.reset();
+        fetchAndRenderReviews(); // Reload reviews
+      }
+    } catch(err) {
+      showSiteToast('Error submitting review', 'red');
+    } finally {
+      btn.textContent = ogText;
+      btn.disabled = false;
+    }
+  });
+}
+
+window.fetchAndRenderReviews = async function() {
+  const tTrack = document.getElementById('testiTrack');
+  if(!tTrack) return;
+  try {
+    const res = await fetch('http://localhost:3001/api/reviews');
+    const reviews = await res.json();
+    
+    // Only show approved reviews
+    const approvedReviews = reviews.filter(r => r.approved);
+    
+    if(approvedReviews.length > 0) {
+      // Keep first 2 static reviews, then add dynamic ones
+      const staticReviews = `
+        <div class="testi-slide"><div class="testi-inner"><div class="stars">⭐⭐⭐⭐⭐</div><blockquote data-t="review_1_text">"Excellent service for our Shirdi and Trimbakeshwar trip. Driver was very polite and punctual. Will definitely book again for Kumbh Mela 2027!"</blockquote><div class="testi-author"><div class="testi-av">R</div><div class="testi-av-info"><strong>Ramesh Sharma</strong><span data-t="review_1_author">Delhi → Shirdi Day Tour</span></div></div></div></div>
+        <div class="testi-slide"><div class="testi-inner"><div class="stars">⭐⭐⭐⭐⭐</div><blockquote data-t="review_2_text">"Took the one-way drop to Mumbai. Very comfortable car, AC was perfect. Reasonable price and the driver was very professional. Highly recommended!"</blockquote><div class="testi-author"><div class="testi-av">P</div><div class="testi-av-info"><strong>Priya Kulkarni</strong><span data-t="review_2_author">Nashik → Mumbai Drop</span></div></div></div></div>
+      `;
+      
+      const dynamicReviews = approvedReviews.map(r => `
+        <div class="testi-slide"><div class="testi-inner">
+          <div class="stars">${'⭐'.repeat(r.rating)}</div>
+          <blockquote>"${r.text}"</blockquote>
+          <div class="testi-author">
+            <div class="testi-av">${r.author.charAt(0).toUpperCase()}</div>
+            <div class="testi-av-info"><strong>${r.author}</strong><span>${r.tour}</span></div>
+          </div>
+        </div></div>
+      `).join('');
+      
+      tTrack.innerHTML = staticReviews + dynamicReviews;
+      
+      // Re-init slider dots
+      const slides = tTrack.querySelectorAll('.testi-slide');
+      const testiDotsEl = document.getElementById('testiDots');
+      if(testiDotsEl) {
+        testiDotsEl.innerHTML = [...slides].map((_,i) => `<button class="testi-dot${i===0?' on':''}" onclick="goTesti(${i})" aria-label="Review ${i+1}"></button>`).join('');
+      }
+    }
+  } catch(err) {
+    console.error('Error fetching reviews:', err);
+  }
+};
+if(document.getElementById('testiTrack')) fetchAndRenderReviews();
+
 })();

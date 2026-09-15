@@ -53,12 +53,23 @@ const enquirySchema = new mongoose.Schema({
     created_at: { type: Date, default: Date.now } 
 }, { strict: false });
 
+const reviewSchema = new mongoose.Schema({
+    author: String,
+    tour: String,
+    text: String,
+    rating: Number,
+    approved: { type: Boolean, default: true },
+    created_at: { type: Date, default: Date.now }
+}, { strict: false });
+
 const Car = mongoose.model('Car', carSchema);
 const Package = mongoose.model('Package', packageSchema);
 const Enquiry = mongoose.model('Enquiry', enquirySchema);
+const Review = mongoose.model('Review', reviewSchema);
 
 module.exports = {
     Car,
     Package,
-    Enquiry
+    Enquiry,
+    Review
 };

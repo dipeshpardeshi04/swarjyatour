@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
-const { Car, Package, Enquiry } = require('./database');
+const { Car, Package, Enquiry, Review } = require('./database');
 const cloudinary = require('cloudinary').v2;
 
 cloudinary.config({
@@ -156,6 +156,49 @@ app.post('/api/enquiries', async (req, res) => {
 app.delete('/api/enquiries/:id', async (req, res) => {
   try {
     await Enquiry.deleteOne({ _id: req.params.id });
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// ========================
+// REVIEWS API
+// ========================
+app.get('/api/reviews', async (req, res) => {
+  try {
+    const reviews = await Review.find({}).sort({ created_at: -1 });
+    res.json(reviews);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/reviews', async (req, res) => {
+  try {
+    const { author, tour, text, rating } = req.body;
+    const newReview = await Review.create({
+      author, tour, text, rating: Number(rating) || 5, approved: true
+    });
+    res.json({ success: true, id: newReview._id });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.put('/api/reviews/:id', async (req, res) => {
+  try {
+    const { approved } = req.body;
+    await Review.findOneAndUpdate({ _id: req.params.id }, { approved });
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/reviews/:id', async (req, res) => {
+  try {
+    await Review.deleteOne({ _id: req.params.id });
     res.json({ success: true });
   } catch (err) {
     res.status(500).json({ error: err.message });
