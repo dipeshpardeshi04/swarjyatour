@@ -524,20 +524,22 @@ function AdminDashboard() {
                           <th>Author</th>
                           <th>Tour</th>
                           <th>Rating</th>
+                          <th>Review Text</th>
                           <th>Status</th>
                           <th>Actions</th>
                         </tr>
                       </thead>
                       <tbody>
                         {reviews.length === 0 ? (
-                          <tr><td colSpan="6" style={{textAlign:'center'}}>No reviews found.</td></tr>
+                          <tr><td colSpan="7" style={{textAlign:'center'}}>No reviews found.</td></tr>
                         ) : reviews.map(r => (
                           <tr key={r._id}>
-                            <td>{new Date(r.created_at).toLocaleDateString()}</td>
-                            <td><strong>{r.author}</strong></td>
-                            <td>{r.tour}</td>
-                            <td>{'⭐'.repeat(r.rating || 5)}</td>
-                            <td>
+                            <td data-label="Date">{new Date(r.created_at).toLocaleDateString()}</td>
+                            <td data-label="Author"><strong>{r.author}</strong></td>
+                            <td data-label="Tour">{r.tour}</td>
+                            <td data-label="Rating">{'⭐'.repeat(r.rating || 5)}</td>
+                            <td data-label="Review" style={{maxWidth:'250px', whiteSpace:'normal', fontSize:'0.85rem'}}>"{r.text}"</td>
+                            <td data-label="Status">
                               <span style={{
                                 background: r.approved ? '#d4edda' : '#f8d7da', 
                                 color: r.approved ? '#155724' : '#721c24', 
@@ -546,7 +548,7 @@ function AdminDashboard() {
                                 {r.approved ? 'Approved' : 'Hidden'}
                               </span>
                             </td>
-                            <td>
+                            <td data-label="Actions">
                               <button className="btn btn-sm" style={{background: r.approved ? '#f39c12' : '#27ae60', color:'#fff', marginRight:'5px'}} onClick={() => handleReviewToggle(r._id, r.approved)}>
                                 {r.approved ? 'Hide' : 'Approve'}
                               </button>

@@ -721,3 +721,40 @@
   .admin-tab-header { flex-direction: column; align-items: stretch; }
   .search-box input { width: 100%; }
 }
+
+@media (max-width: 768px) {
+  .admin-table {
+    min-width: 100% !important;
+  }
+  .admin-table thead {
+    display: none;
+  }
+  .admin-table tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    background: #fff;
+  }
+  .admin-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 8px 5px !important;
+  }
+  .admin-table td:last-child {
+    border-bottom: none;
+  }
+  .admin-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #555;
+    margin-right: 15px;
+  }
+  .admin-table-wrap {
+    background: transparent !important;
+    border: none !important;
+  }
+}
