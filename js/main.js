@@ -1748,7 +1748,7 @@ if(reviewForm){
 
     try {
       // NOTE: Should use same base URL strategy as other API calls, assuming /api or localhost
-      const res = await fetch('http://localhost:3001/api/reviews', {
+      const res = await fetch('https://swarjyatour.vercel.app/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1778,7 +1778,7 @@ window.fetchAndRenderReviews = async function() {
   const tTrack = document.getElementById('testiTrack');
   if(!tTrack) return;
   try {
-    const res = await fetch('http://localhost:3001/api/reviews');
+    const res = await fetch('https://swarjyatour.vercel.app/api/reviews');
     const reviews = await res.json();
     
     // Only show approved reviews

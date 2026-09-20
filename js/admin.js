@@ -967,7 +967,7 @@ async function renderReviews() {
   tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Loading reviews...</td></tr>';
   
   try {
-    const res = await fetch('http://localhost:3001/api/reviews');
+    const res = await fetch('https://swarjyatour.vercel.app/api/reviews');
     allReviews = await res.json();
     
     if(allReviews.length === 0) {
@@ -1004,7 +1004,7 @@ async function renderReviews() {
 async function toggleReview(id, currentStatus) {
   if(!confirm(`Are you sure you want to ${currentStatus ? 'hide' : 'approve'} this review?`)) return;
   try {
-    const res = await fetch(`http://localhost:3001/api/reviews/${id}`, {
+    const res = await fetch(`https://swarjyatour.vercel.app/api/reviews/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ approved: !currentStatus })
@@ -1022,7 +1022,7 @@ async function toggleReview(id, currentStatus) {
 async function deleteReview(id) {
   if(!confirm('Are you sure you want to delete this review permanently?')) return;
   try {
-    const res = await fetch(`http://localhost:3001/api/reviews/${id}`, {
+    const res = await fetch(`https://swarjyatour.vercel.app/api/reviews/${id}`, {
       method: 'DELETE'
     });
     if(res.ok) {

@@ -16,7 +16,7 @@ function Testimonials() {
 
   const fetchReviews = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/reviews');
+      const res = await fetch('https://swarjyatour.vercel.app/api/reviews');
       const data = await res.json();
       setDbReviews(data.filter(r => r.approved));
     } catch(err) {
@@ -51,7 +51,7 @@ function Testimonials() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const res = await fetch('http://localhost:3001/api/reviews', {
+      const res = await fetch('https://swarjyatour.vercel.app/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
