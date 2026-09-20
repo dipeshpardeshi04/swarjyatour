@@ -4,7 +4,7 @@ import {
   getCars, getPackages, getEnquiries,
   addCar, updateCar, deleteCar,
   addPackage, updatePackage, deletePackage,
-  deleteEnquiry
+  deleteEnquiry, getReviews, updateReviewStatus, deleteReview
 } from '../api';
 
 const ADMIN_PASS = 'swarajya2025';
@@ -23,6 +23,7 @@ function AdminDashboard() {
   const [cars, setCars] = useState([]);
   const [packages, setPackages] = useState([]);
   const [enquiries, setEnquiries] = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [bookings] = useState([]);
   const [pkgFilter, setPkgFilter] = useState('all');
   const [enqFilter, setEnqFilter] = useState('all');
@@ -46,6 +47,7 @@ function AdminDashboard() {
     getCars().then(setCars);
     getPackages().then(setPackages);
     getEnquiries().then(setEnquiries);
+    getReviews().then(setReviews);
   }, []);
 
   useEffect(() => {
@@ -175,6 +177,28 @@ function AdminDashboard() {
     await deleteEnquiry(id);
     showToast('Enquiry deleted.');
     loadData();
+  };
+
+  const handleReviewToggle = async (id, currentStatus) => {
+    if (!window.confirm(`Are you sure you want to ${currentStatus ? 'hide' : 'approve'} this review?`)) return;
+    try {
+      await updateReviewStatus(id, !currentStatus);
+      showToast('Review status updated.');
+      loadData();
+    } catch (e) {
+      alert('Error updating review status.');
+    }
+  };
+
+  const handleReviewDelete = async (id) => {
+    if (!window.confirm('Delete this review permanently?')) return;
+    try {
+      await deleteReview(id);
+      showToast('Review deleted.');
+      loadData();
+    } catch (e) {
+      alert('Error deleting review.');
+    }
   };
 
   const exportData = () => {
@@ -488,6 +512,52 @@ function AdminDashboard() {
             )}
 
             {/* === REPORT TAB === */}
+            {activeTab === 'reviews' && (
+                <div>
+                  <div className="admin-tab-header"><h2>⭐ Manage Reviews</h2></div>
+                  <div className="admin-table-wrap">
+                    <table className="admin-table">
+                      <thead>
+                        <tr>
+                          <th>Date</th>
+                          <th>Author</th>
+                          <th>Tour</th>
+                          <th>Rating</th>
+                          <th>Status</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {reviews.length === 0 ? (
+                          <tr><td colSpan="6" style={{textAlign:'center'}}>No reviews found.</td></tr>
+                        ) : reviews.map(r => (
+                          <tr key={r._id}>
+                            <td>{new Date(r.created_at).toLocaleDateString()}</td>
+                            <td><strong>{r.author}</strong></td>
+                            <td>{r.tour}</td>
+                            <td>{'⭐'.repeat(r.rating || 5)}</td>
+                            <td>
+                              <span style={{
+                                background: r.approved ? '#d4edda' : '#f8d7da', 
+                                color: r.approved ? '#155724' : '#721c24', 
+                                padding: '4px 8px', borderRadius: '12px', fontSize: '0.75rem'
+                              }}>
+                                {r.approved ? 'Approved' : 'Hidden'}
+                              </span>
+                            </td>
+                            <td>
+                              <button className="btn btn-sm" style={{background: r.approved ? '#f39c12' : '#27ae60', color:'#fff', marginRight:'5px'}} onClick={() => handleReviewToggle(r._id, r.approved)}>
+                                {r.approved ? 'Hide' : 'Approve'}
+                              </button>
+                              <button className="btn btn-sm btn-danger" onClick={() => handleReviewDelete(r._id)}>🗑️</button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
             {activeTab === 'report' && (
               <div>
                 <div className="admin-tab-header"><div style={{display:'flex', alignItems:'center', gap:'10px'}}><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg> <h2>Monthly Report</h2></div></div>
@@ -673,3 +743,4 @@ function AdminDashboard() {
 }
 
 export default AdminDashboard;
+

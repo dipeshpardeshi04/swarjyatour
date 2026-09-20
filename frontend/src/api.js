@@ -62,6 +62,22 @@ export const deleteEnquiry = async (id) => {
   return response.data;
 };
 
+// Reviews
+export const getReviews = async () => {
+  const response = await api.get('/reviews');
+  return response.data;
+};
+
+export const updateReviewStatus = async (id, approved) => {
+  const response = await api.put(`/reviews/${id}`, { approved });
+  return response.data;
+};
+
+export const deleteReview = async (id) => {
+  const response = await api.delete(`/reviews/${id}`);
+  return response.data;
+};
+
 // Admin
 export const adminLogin = async (password) => {
   const response = await api.post('/admin/login', { password });
