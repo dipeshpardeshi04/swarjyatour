@@ -21,29 +21,58 @@ function CarRental() {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const typeFilter = queryParams.get('type');
+  const [activeTab, setActiveTab] = useState(typeFilter || 'all');
+  const [allCars, setAllCars] = useState([]);
 
   useEffect(() => {
     getCars().then(data => {
-      if (typeFilter) {
-        const filterLower = typeFilter.toLowerCase();
-        const filtered = data.filter(car => {
-          const tags = Array.isArray(car.tags) ? car.tags : [];
-          const subLower = (car.sub || '').toLowerCase();
-          const carTypeLower = (car.carType || '').toLowerCase();
-
-          if (filterLower === 'tempo travel' && (tags.includes('Tempo Traveller') || tags.includes('Urbania') || subLower.includes('tempo travel') || carTypeLower === 'tempo travel')) return true;
-          if (filterLower === 'bus/mini' && (tags.includes('Bus') || subLower.includes('bus') || carTypeLower === 'bus/mini')) return true;
-          
-          return tags.some(tag => typeof tag === 'string' && tag.toLowerCase() === filterLower) || 
-                 subLower.includes(filterLower) || 
-                 carTypeLower === filterLower;
-        });
-        setCars(filtered);
-      } else {
-        setCars(data);
-      }
+      // Sort so "All Cars" fleet card is featured first
+      const sorted = [...data].sort((a, b) => {
+        const aIsAll = a.id === 'c_all_cars_fleet' || (a.name && a.name.toLowerCase().includes('all cars'));
+        const bIsAll = b.id === 'c_all_cars_fleet' || (b.name && b.name.toLowerCase().includes('all cars'));
+        if (aIsAll) return -1;
+        if (bIsAll) return 1;
+        return 0;
+      });
+      setAllCars(sorted);
     }).catch(err => console.error("Error fetching cars:", err));
+  }, []);
+
+  useEffect(() => {
+    if (typeFilter) {
+      setActiveTab(typeFilter);
+    }
   }, [typeFilter]);
+
+  const filterCars = (list, filter) => {
+    if (!filter || filter === 'all') return list;
+    const filterLower = filter.toLowerCase();
+    return list.filter(car => {
+      const tags = Array.isArray(car.tags) ? car.tags : [];
+      const subLower = (car.sub || '').toLowerCase();
+      const carTypeLower = (car.carType || '').toLowerCase();
+      const nameLower = (car.name || '').toLowerCase();
+
+      if (filterLower === 'sedan') {
+        return tags.some(t => String(t).toLowerCase() === 'sedan') || subLower.includes('sedan') || nameLower.includes('dzire') || nameLower.includes('tigor') || nameLower.includes('aura');
+      }
+      if (filterLower === 'suv' || filterLower === 'muv') {
+        return tags.some(t => ['suv', 'muv'].includes(String(t).toLowerCase())) || subLower.includes('suv') || subLower.includes('muv') || nameLower.includes('innova') || nameLower.includes('ertiga') || nameLower.includes('rumion') || nameLower.includes('carens') || nameLower.includes('taisor');
+      }
+      if (filterLower === 'tempo travel' || filterLower === 'tempo') {
+        return tags.some(t => ['tempo traveller', 'urbania', 'tempo travel'].includes(String(t).toLowerCase())) || subLower.includes('tempo travel') || subLower.includes('tempo') || nameLower.includes('urbania') || nameLower.includes('tempo');
+      }
+      if (filterLower === 'bus/mini' || filterLower === 'bus') {
+        return tags.some(t => ['bus', 'bus/mini', '30-50 seater'].includes(String(t).toLowerCase())) || subLower.includes('bus') || nameLower.includes('bus');
+      }
+      
+      return tags.some(tag => typeof tag === 'string' && tag.toLowerCase() === filterLower) || 
+             subLower.includes(filterLower) || 
+             carTypeLower === filterLower;
+    });
+  };
+
+  const displayedCars = filterCars(allCars, activeTab);
 
   const openImages = (images) => {
     if (images && images.length > 0) {
@@ -80,7 +109,7 @@ function CarRental() {
   const calculateFare = () => {
     if (!route || !selectedCar) return;
     
-    const carObj = cars.find(c => c.name === selectedCar);
+    const carObj = allCars.find(c => c.name === selectedCar);
     if (!carObj) return;
 
     // Simulate calculation logic
@@ -154,7 +183,7 @@ function CarRental() {
         <div style={{position:'absolute',inset:0,background:'url(https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1400&q=80) center/cover',opacity:'.15'}}></div>
         <div className="container" style={{position:'relative',zIndex:1}}>
           <div className="sec-label" style={{display:'inline-flex',marginBottom:'16px'}}>{t('car_hero_label') || 'Car Rental with Driver - Live Availability'}</div>
-          <h1 style={{color:'#fff',fontSize:'clamp(1.8rem,4vw,3rem)',fontWeight:800,marginBottom:'12px'}}>{t('car_hero_title') || 'Car Rental in Nashik'}</h1>
+          <h1 style={{color:'#fff',fontSize:'clamp(1.8rem,4vw,3rem)',fontWeight:800,marginBottom:'12px'}}>{t('car_hero_title') || 'Car service provider in nashik'}</h1>
           <p style={{color:'rgba(255,255,255,.7)',fontSize:'1rem',marginBottom:'28px',maxWidth:'520px'}}>{t('car_hero_desc') || 'Clean AC cars · Experienced drivers · Live booking calendar · Transparent pricing'}</p>
           <div style={{display:'flex',gap:'14px',flexWrap:'wrap'}}>
             <a href="tel:+919270599596" className="btn btn-orange btn-lg">Call to Book</a>
@@ -171,37 +200,130 @@ function CarRental() {
             <h2 className="sec-title">Choose Your <span>Car</span></h2>
             <p className="sec-sub">All AC, clean & well-maintained - driven by experienced local drivers</p>
           </div>
-          <div className="car-grid">
-            {cars.map(car => (
-              <div key={car.id} className="car-card reveal active">
-                <div className="car-thumb" style={{position:'relative'}}>
-                  <img src={car.photos?.[0] || 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80'} alt={car.name} style={{width:'100%',height:'220px',objectFit:'cover'}} />
-                  <div style={{position:'absolute',top:'12px',left:'12px',background:'rgba(0,0,0,.6)',color:'#fff',padding:'4px 12px',borderRadius:'99px',fontSize:'.75rem',fontWeight:700,backdropFilter:'blur(4px)'}}>{car.sub?.split('•')[0]}</div>
-                </div>
-                <div className="car-info">
-                  <h3>{car.name}</h3>
-                  <p className="car-sub">{car.sub}</p>
-                  <p className="car-desc">{car.desc}</p>
-                  <div className="car-tags">
-                    {car.tags?.map((tag, i) => <span key={i} className="car-tag">{tag}</span>)}
-                  </div>
-                  <div>
-                    <table className="pricing-table">
-                      <thead><tr><th>Trip Type</th><th>Rate</th></tr></thead>
-                      <tbody>
-                        {car.pricing?.map((p, i) => (
-                          <tr key={i}><td>{p[0]}</td><td>{p[1]}</td></tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <div className="car-btns">
-                    <a href={`https://wa.me/919270599596?text=${generateWhatsAppMessage(car)}`} className="btn btn-wa btn-sm" target="_blank" rel="noreferrer">Book on WhatsApp</a>
-                    <a href="tel:+919270599596" className="btn btn-orange btn-sm">Call Now</a>
-                  </div>
-                </div>
-              </div>
+
+          {/* Interactive Fleet Category Filters */}
+          <div style={{display:'flex', justifyContent:'center', flexWrap:'wrap', gap:'10px', marginBottom:'32px'}}>
+            {[
+              { id: 'all', label: '🌟 All Cars / सर्व गाड्या' },
+              { id: 'sedan', label: '🚗 Sedans (Dzire, Aura)' },
+              { id: 'suv', label: '🚙 SUVs & MUVs (Innova, Ertiga)' },
+              { id: 'tempo travel', label: '🚐 Tempo Travellers & Urbania' },
+              { id: 'bus/mini', label: '🚌 Tourist Buses' }
+            ].map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                style={{
+                  padding: '9px 18px',
+                  borderRadius: '30px',
+                  border: activeTab.toLowerCase() === tab.id.toLowerCase() ? '2px solid #e67e22' : '1px solid #ddd',
+                  background: activeTab.toLowerCase() === tab.id.toLowerCase() ? '#e67e22' : '#fff',
+                  color: activeTab.toLowerCase() === tab.id.toLowerCase() ? '#fff' : '#444',
+                  fontWeight: 600,
+                  fontSize: '0.9rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                  boxShadow: activeTab.toLowerCase() === tab.id.toLowerCase() ? '0 4px 14px rgba(230,126,34,0.35)' : 'none'
+                }}
+              >
+                {tab.label}
+              </button>
             ))}
+          </div>
+
+          <div className="car-grid">
+            {displayedCars.map(car => {
+              const isAllCarsFleet = car.id === 'c_all_cars_fleet' || car.name?.toLowerCase().includes('all cars');
+              const fleetCloudinaryUrl = 'https://res.cloudinary.com/dfxtde2b7/image/upload/v1793767861/swarajya_cars/all_cars_fleet.jpg';
+              const carPhoto = (car.photos && car.photos.length > 0 && car.photos[0]) 
+                ? car.photos[0] 
+                : (isAllCarsFleet ? fleetCloudinaryUrl : 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80');
+
+              return (
+                <div 
+                  key={car.id} 
+                  className={`car-card reveal active ${isAllCarsFleet ? 'all-cars-featured-card' : ''}`}
+                  style={isAllCarsFleet ? {
+                    border: '2px solid #e67e22',
+                    boxShadow: '0 8px 26px rgba(230,126,34,0.18)',
+                    borderRadius: '14px',
+                    overflow: 'hidden'
+                  } : {}}
+                >
+                  <div 
+                    className="car-thumb" 
+                    style={{position:'relative', cursor:'pointer'}}
+                    onClick={() => openImages(car.photos?.length ? car.photos : [carPhoto])}
+                    title="Click to view full photo"
+                  >
+                    <img 
+                      src={carPhoto} 
+                      alt={car.name} 
+                      style={{width:'100%',height:'230px',objectFit:'cover',display:'block'}} 
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = fleetCloudinaryUrl;
+                      }}
+                    />
+                    <div style={{
+                      position:'absolute',
+                      top:'12px',
+                      left:'12px',
+                      background: isAllCarsFleet ? 'linear-gradient(135deg, #e67e22, #d35400)' : 'rgba(0,0,0,.65)',
+                      color:'#fff',
+                      padding:'4px 14px',
+                      borderRadius:'99px',
+                      fontSize:'.75rem',
+                      fontWeight:700,
+                      backdropFilter:'blur(4px)',
+                      boxShadow: '0 2px 6px rgba(0,0,0,0.3)'
+                    }}>
+                      {isAllCarsFleet ? '⭐ ALL FLEET / संपूर्ण फ्लीट' : car.sub?.split('•')[0]}
+                    </div>
+
+                    <span style={{
+                      position:'absolute',
+                      bottom:'10px',
+                      right:'10px',
+                      background:'rgba(0,0,0,0.7)',
+                      color:'#fff',
+                      fontSize:'0.75rem',
+                      padding:'3px 8px',
+                      borderRadius:'6px',
+                      display:'flex',
+                      alignItems:'center',
+                      gap:'4px'
+                    }}>
+                      🔍 View photo
+                    </span>
+                  </div>
+                  <div className="car-info">
+                    <h3 style={{display:'flex', alignItems:'center', gap:'8px'}}>
+                      {car.name}
+                    </h3>
+                    <p className="car-sub" style={isAllCarsFleet ? {color:'#d35400', fontWeight:600} : {}}>{car.sub}</p>
+                    <p className="car-desc">{car.desc}</p>
+                    <div className="car-tags">
+                      {car.tags?.map((tag, i) => <span key={i} className="car-tag">{tag}</span>)}
+                    </div>
+                    <div>
+                      <table className="pricing-table">
+                        <thead><tr><th>Trip Type</th><th>Rate</th></tr></thead>
+                        <tbody>
+                          {car.pricing?.map((p, i) => (
+                            <tr key={i}><td>{p[0]}</td><td>{p[1]}</td></tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <div className="car-btns">
+                      <a href={`https://wa.me/919270599596?text=${generateWhatsAppMessage(car)}`} className="btn btn-wa btn-sm" target="_blank" rel="noreferrer">Book on WhatsApp</a>
+                      <a href="tel:+919270599596" className="btn btn-orange btn-sm">Call Now</a>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -237,7 +359,7 @@ function CarRental() {
               </div>
               <div className="avail-calendar">
                 {/* Fake calendar grid */}
-                {['S','M','T','W','T','F','S'].map(d => <div key={d} className="cal-day-header">{d}</div>)}
+                {['S','M','T','W','T','F','S'].map((d, idx) => <div key={idx} className="cal-day-header">{d}</div>)}
                 {[...Array(31)].map((_, i) => (
                   <div 
                     key={i} 
@@ -341,7 +463,7 @@ function CarRental() {
                 <label>Select Car</label>
                 <select value={selectedCar} onChange={e => setSelectedCar(e.target.value)}>
                   <option value="">Choose Car</option>
-                  {cars.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
+                  {allCars.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
                 </select>
               </div>
               <div>

@@ -34,7 +34,7 @@ function StatsStrip() {
   const { t } = useLanguage();
   
   const [travellers, ref1] = useCounter(500, 2000);
-  const [cars, ref2] = useCounter(2, 1000);
+  const [cars, ref2] = useCounter(15, 1000);
   const [packages, ref3] = useCounter(12, 1500);
   const [years, ref4] = useCounter(10, 1500);
 

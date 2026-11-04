@@ -181,6 +181,7 @@ export const translations = {
     footer_categories: "Categories",
     footer_contact_title: "Contact Us",
     footer_loc_val: "Nashik, Maharashtra 422001",
+    footer_loc_val2: "Muktainagar, Maharashtra 425306",
     footer_avail_val: "Available 24×7",
     footer_rights: "© 2025 Swarajya Tours & Travels, Nashik. All rights reserved.",
     // Sticky
@@ -188,7 +189,7 @@ export const translations = {
     sticky_wa: "💬 WhatsApp",
     // Car Rental
     car_hero_label: "Car Rental with Driver - Live Availability",
-    car_hero_title: "Car Rental in Nashik",
+    car_hero_title: "Car service provider in nashik",
     car_hero_desc: "Clean AC cars · Experienced drivers · Live booking calendar · Transparent pricing",
   },
   mr: {
