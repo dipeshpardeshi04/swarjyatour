@@ -18,7 +18,7 @@ function QuickSearch() {
   };
 
   return (
-    <section className="search-bar-section" style={{paddingTop: '60px', paddingBottom: '40px'}}>
+    <section className="search-bar-section">
       <div className="container">
         <div className="search-card">
           <div className="search-field">
@@ -43,7 +43,7 @@ function QuickSearch() {
               <option value="Bus/Mini">Bus/Mini</option>
             </select>
           </div>
-          <button className="btn btn-red btn-lg" onClick={quickSearch} style={{alignSelf:'flex-end'}}>{t('btn_search')}</button>
+          <button className="btn btn-red btn-lg search-submit-btn" onClick={quickSearch}>{t('btn_search')}</button>
         </div>
       </div>
     </section>

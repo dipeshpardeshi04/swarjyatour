@@ -39,78 +39,55 @@ function StatsStrip() {
   const [packages, ref3] = useCounter(12, 1500);
   const [years, ref4] = useCounter(10, 1500);
 
-  const cardStyle = (index) => ({
-    background: hoveredCard === index 
-      ? 'rgba(230, 126, 34, 0.15)' 
-      : 'rgba(255, 255, 255, 0.03)',
-    border: hoveredCard === index 
-      ? '2px solid rgba(230, 126, 34, 0.8)' 
-      : '1px solid rgba(255, 255, 255, 0.1)',
-    borderRadius: '8px',
-    padding: '40px 28px',
-    textAlign: 'center',
-    transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-    cursor: 'pointer',
-    transform: hoveredCard === index ? 'translateY(-12px) scale(1.05)' : 'translateY(0) scale(1)',
-    boxShadow: hoveredCard === index 
-      ? '0 20px 40px rgba(230, 126, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1)' 
-      : '0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
-    backdropFilter: 'blur(10px)'
-  });
-
   return (
-    <section className="stats-strip" style={{paddingTop: '100px !important', paddingBottom: '60px'}}>
-      <div className="container stats-grid" style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-        gap: '30px'
-      }}>
-        <div 
-          style={cardStyle(0)}
+    <section className="stats-strip stats-strip-modern">
+      <div className="container stats-grid stats-grid-modern">
+        <div
+          className={`stat-glass-card ${hoveredCard === 0 ? 'hovered' : ''}`}
           onMouseEnter={() => setHoveredCard(0)}
           onMouseLeave={() => setHoveredCard(null)}
           ref={ref1}
         >
-          <div style={{fontSize: hoveredCard === 0 ? '3.2rem' : '2.8rem', marginBottom: '16px', transition: 'all 0.4s ease'}}>📍</div>
-          <div style={{fontSize: '1.8rem', color: '#e67e22', fontWeight: 800, marginBottom: '10px'}}>02</div>
-          <div style={{fontSize: '0.7rem', color: '#aaa', fontWeight: 700, marginBottom: '12px', letterSpacing: '1.2px', textTransform: 'uppercase'}}>OFFICE LOCATIONS</div>
-          <div style={{color: '#fff', fontSize: '0.9rem', lineHeight: 1.7}}>Nashik & Muktainagar</div>
+          <div className="stat-glass-icon">📍</div>
+          <div className="stat-glass-val">02</div>
+          <div className="stat-glass-title">OFFICE LOCATIONS</div>
+          <div className="stat-glass-sub">Nashik &amp; Muktainagar</div>
         </div>
 
-        <div 
-          style={cardStyle(1)}
+        <div
+          className={`stat-glass-card ${hoveredCard === 1 ? 'hovered' : ''}`}
           onMouseEnter={() => setHoveredCard(1)}
           onMouseLeave={() => setHoveredCard(null)}
           ref={ref2}
         >
-          <div style={{fontSize: hoveredCard === 1 ? '3.2rem' : '2.8rem', marginBottom: '16px', transition: 'all 0.4s ease'}}>🕐</div>
-          <div style={{fontSize: '1.8rem', color: '#e67e22', fontWeight: 800, marginBottom: '10px'}}>24/7</div>
-          <div style={{fontSize: '0.7rem', color: '#aaa', fontWeight: 700, marginBottom: '12px', letterSpacing: '1.2px', textTransform: 'uppercase'}}>CAB SERVICE</div>
-          <div style={{color: '#fff', fontSize: '0.9rem', lineHeight: 1.7}}>Available Around the Clock</div>
+          <div className="stat-glass-icon">🕐</div>
+          <div className="stat-glass-val">24/7</div>
+          <div className="stat-glass-title">CAB SERVICE</div>
+          <div className="stat-glass-sub">Available Around the Clock</div>
         </div>
 
-        <div 
-          style={cardStyle(2)}
+        <div
+          className={`stat-glass-card ${hoveredCard === 2 ? 'hovered' : ''}`}
           onMouseEnter={() => setHoveredCard(2)}
           onMouseLeave={() => setHoveredCard(null)}
           ref={ref3}
         >
-          <div style={{fontSize: hoveredCard === 2 ? '3.2rem' : '2.8rem', marginBottom: '16px', transition: 'all 0.4s ease'}}>🇮🇳</div>
-          <div style={{fontSize: '1.8rem', color: '#e67e22', fontWeight: 800, marginBottom: '10px'}}>PAN INDIA</div>
-          <div style={{fontSize: '0.7rem', color: '#aaa', fontWeight: 700, marginBottom: '12px', letterSpacing: '1.2px', textTransform: 'uppercase'}}>SERVICE COVERAGE</div>
-          <div style={{color: '#fff', fontSize: '0.9rem', lineHeight: 1.7}}>Travel Across India</div>
+          <div className="stat-glass-icon">🇮🇳</div>
+          <div className="stat-glass-val">PAN INDIA</div>
+          <div className="stat-glass-title">SERVICE COVERAGE</div>
+          <div className="stat-glass-sub">Travel Across India</div>
         </div>
 
-        <div 
-          style={cardStyle(3)}
+        <div
+          className={`stat-glass-card ${hoveredCard === 3 ? 'hovered' : ''}`}
           onMouseEnter={() => setHoveredCard(3)}
           onMouseLeave={() => setHoveredCard(null)}
           ref={ref4}
         >
-          <div style={{fontSize: hoveredCard === 3 ? '3.2rem' : '2.8rem', marginBottom: '16px', transition: 'all 0.4s ease'}}>🚗</div>
-          <div style={{fontSize: '1.8rem', color: '#e67e22', fontWeight: 800, marginBottom: '10px'}}>ALL CARS</div>
-          <div style={{fontSize: '0.7rem', color: '#aaa', fontWeight: 700, marginBottom: '12px', letterSpacing: '1.2px', textTransform: 'uppercase'}}>VEHICLE OPTIONS</div>
-          <div style={{color: '#fff', fontSize: '0.9rem', lineHeight: 1.7}}>Multiple Cars for Every Journey</div>
+          <div className="stat-glass-icon">🚗</div>
+          <div className="stat-glass-val">ALL CARS</div>
+          <div className="stat-glass-title">VEHICLE OPTIONS</div>
+          <div className="stat-glass-sub">Multiple Cars for Every Journey</div>
         </div>
       </div>
     </section>
