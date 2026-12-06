@@ -2,7 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import Packages from './pages/Packages';
-import CarRental from './pages/CarRental';
+import CabServices from './pages/CabServices';
 import AdminDashboard from './pages/AdminDashboard';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -29,7 +29,8 @@ function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/packages" element={<Packages />} />
-                <Route path="/car-rental" element={<CarRental />} />
+                <Route path="/cab-services" element={<CabServices />} />
+                <Route path="/car-rental" element={<CabServices />} />
               </Routes>
               <Footer />
               <AdminSlidePanel />

@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /packages
+Allow: /cab-services
+Allow: /car-rental
+
+Disallow: /admin
+Disallow: /admin/
+
+Sitemap: https://swarjyatour.com/sitemap.xml
+
+# Crawl delay to be nice to servers
+Crawl-delay: 1
+
+# Mobile optimization
+User-agent: *
+Allow: /public/

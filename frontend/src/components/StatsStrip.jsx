@@ -32,34 +32,85 @@ function useCounter(target, duration) {
 
 function StatsStrip() {
   const { t } = useLanguage();
+  const [hoveredCard, setHoveredCard] = React.useState(null);
   
   const [travellers, ref1] = useCounter(500, 2000);
   const [cars, ref2] = useCounter(15, 1000);
   const [packages, ref3] = useCounter(12, 1500);
   const [years, ref4] = useCounter(10, 1500);
 
+  const cardStyle = (index) => ({
+    background: hoveredCard === index 
+      ? 'rgba(230, 126, 34, 0.15)' 
+      : 'rgba(255, 255, 255, 0.03)',
+    border: hoveredCard === index 
+      ? '2px solid rgba(230, 126, 34, 0.8)' 
+      : '1px solid rgba(255, 255, 255, 0.1)',
+    borderRadius: '8px',
+    padding: '40px 28px',
+    textAlign: 'center',
+    transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+    cursor: 'pointer',
+    transform: hoveredCard === index ? 'translateY(-12px) scale(1.05)' : 'translateY(0) scale(1)',
+    boxShadow: hoveredCard === index 
+      ? '0 20px 40px rgba(230, 126, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1)' 
+      : '0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+    backdropFilter: 'blur(10px)'
+  });
+
   return (
-    <section className="stats-strip">
-      <div className="container stats-grid">
-        <div className="stat-box reveal active d1" ref={ref1}>
-          <span className="stat-icon"><svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" fill="none" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
-          <span className="stat-num">{travellers}+</span>
-          <span className="stat-lbl">{t('stat_happy_travellers')}</span>
+    <section className="stats-strip" style={{paddingTop: '100px !important', paddingBottom: '60px'}}>
+      <div className="container stats-grid" style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+        gap: '30px'
+      }}>
+        <div 
+          style={cardStyle(0)}
+          onMouseEnter={() => setHoveredCard(0)}
+          onMouseLeave={() => setHoveredCard(null)}
+          ref={ref1}
+        >
+          <div style={{fontSize: hoveredCard === 0 ? '3.2rem' : '2.8rem', marginBottom: '16px', transition: 'all 0.4s ease'}}>📍</div>
+          <div style={{fontSize: '1.8rem', color: '#e67e22', fontWeight: 800, marginBottom: '10px'}}>02</div>
+          <div style={{fontSize: '0.7rem', color: '#aaa', fontWeight: 700, marginBottom: '12px', letterSpacing: '1.2px', textTransform: 'uppercase'}}>OFFICE LOCATIONS</div>
+          <div style={{color: '#fff', fontSize: '0.9rem', lineHeight: 1.7}}>Nashik & Muktainagar</div>
         </div>
-        <div className="stat-box reveal active d2" ref={ref2}>
-          <span className="stat-icon"><svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" fill="none" strokeWidth="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
-          <span className="stat-num">{cars}</span>
-          <span className="stat-lbl">{t('stat_ac_cars')}</span>
+
+        <div 
+          style={cardStyle(1)}
+          onMouseEnter={() => setHoveredCard(1)}
+          onMouseLeave={() => setHoveredCard(null)}
+          ref={ref2}
+        >
+          <div style={{fontSize: hoveredCard === 1 ? '3.2rem' : '2.8rem', marginBottom: '16px', transition: 'all 0.4s ease'}}>🕐</div>
+          <div style={{fontSize: '1.8rem', color: '#e67e22', fontWeight: 800, marginBottom: '10px'}}>24/7</div>
+          <div style={{fontSize: '0.7rem', color: '#aaa', fontWeight: 700, marginBottom: '12px', letterSpacing: '1.2px', textTransform: 'uppercase'}}>CAB SERVICE</div>
+          <div style={{color: '#fff', fontSize: '0.9rem', lineHeight: 1.7}}>Available Around the Clock</div>
         </div>
-        <div className="stat-box reveal active d3" ref={ref3}>
-          <span className="stat-icon"><svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" fill="none" strokeWidth="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg></span>
-          <span className="stat-num">{packages}+</span>
-          <span className="stat-lbl">{t('stat_tour_packages')}</span>
+
+        <div 
+          style={cardStyle(2)}
+          onMouseEnter={() => setHoveredCard(2)}
+          onMouseLeave={() => setHoveredCard(null)}
+          ref={ref3}
+        >
+          <div style={{fontSize: hoveredCard === 2 ? '3.2rem' : '2.8rem', marginBottom: '16px', transition: 'all 0.4s ease'}}>🇮🇳</div>
+          <div style={{fontSize: '1.8rem', color: '#e67e22', fontWeight: 800, marginBottom: '10px'}}>PAN INDIA</div>
+          <div style={{fontSize: '0.7rem', color: '#aaa', fontWeight: 700, marginBottom: '12px', letterSpacing: '1.2px', textTransform: 'uppercase'}}>SERVICE COVERAGE</div>
+          <div style={{color: '#fff', fontSize: '0.9rem', lineHeight: 1.7}}>Travel Across India</div>
         </div>
-        <div className="stat-box reveal active d4" ref={ref4}>
-          <span className="stat-icon"><svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" fill="none" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
-          <span className="stat-num">{years}+ Yrs</span>
-          <span className="stat-lbl">{t('stat_experience')}</span>
+
+        <div 
+          style={cardStyle(3)}
+          onMouseEnter={() => setHoveredCard(3)}
+          onMouseLeave={() => setHoveredCard(null)}
+          ref={ref4}
+        >
+          <div style={{fontSize: hoveredCard === 3 ? '3.2rem' : '2.8rem', marginBottom: '16px', transition: 'all 0.4s ease'}}>🚗</div>
+          <div style={{fontSize: '1.8rem', color: '#e67e22', fontWeight: 800, marginBottom: '10px'}}>ALL CARS</div>
+          <div style={{fontSize: '0.7rem', color: '#aaa', fontWeight: 700, marginBottom: '12px', letterSpacing: '1.2px', textTransform: 'uppercase'}}>VEHICLE OPTIONS</div>
+          <div style={{color: '#fff', fontSize: '0.9rem', lineHeight: 1.7}}>Multiple Cars for Every Journey</div>
         </div>
       </div>
     </section>

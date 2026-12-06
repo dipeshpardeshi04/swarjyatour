@@ -31,7 +31,7 @@ function Footer() {
           <ul>
             <li><Link to="/">{t('nav_home')}</Link></li>
             <li><Link to="/packages">{t('nav_packages')}</Link></li>
-            <li><Link to="/car-rental">{t('nav_car_rental')}</Link></li>
+            <li><Link to="/cab-services">Cab Services</Link></li>
             <li><a href="/#about">{t('nav_about')}</a></li>
             <li><a href="/#enquiry">{t('nav_book')}</a></li>
             <li><a href="/#contact">{t('nav_contact')}</a></li>
@@ -44,7 +44,7 @@ function Footer() {
             <li><Link to="/packages#outdoor">{t('srv_outdoor_title') || 'Outdoor Tours'}</Link></li>
             <li><Link to="/packages#indoor">{t('srv_local_title') || 'Local Sightseeing'}</Link></li>
             <li><Link to="/packages#oneside">{t('srv_oneway_title') || 'One-Way Drops'}</Link></li>
-            <li><Link to="/car-rental">{t('srv_rental_title') || 'Car Rental'}</Link></li>
+            <li><Link to="/cab-services">Cab Services</Link></li>
           </ul>
         </div>
         <div className="footer-col">

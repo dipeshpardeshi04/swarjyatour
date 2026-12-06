@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../LanguageContext';
 import { lightboxState } from '../components/Lightbox';
 
-function CarRental() {
+function CabServices() {
   const { t } = useLanguage();
   const [cars, setCars] = useState([]);
   const [selectedDate, setSelectedDate] = useState(null);
@@ -182,9 +182,9 @@ function CarRental() {
       <section className="page-hero" style={{background:'linear-gradient(110deg,#0d1b2a 45%,#1b2d4a 100%)',padding:'80px 0 60px',position:'relative',overflow:'hidden'}}>
         <div style={{position:'absolute',inset:0,background:'url(https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1400&q=80) center/cover',opacity:'.15'}}></div>
         <div className="container" style={{position:'relative',zIndex:1}}>
-          <div className="sec-label" style={{display:'inline-flex',marginBottom:'16px'}}>{t('car_hero_label') || 'Car Rental with Driver - Live Availability'}</div>
-          <h1 style={{color:'#fff',fontSize:'clamp(1.8rem,4vw,3rem)',fontWeight:800,marginBottom:'12px'}}>{t('car_hero_title') || 'Car service provider in nashik'}</h1>
-          <p style={{color:'rgba(255,255,255,.7)',fontSize:'1rem',marginBottom:'28px',maxWidth:'520px'}}>{t('car_hero_desc') || 'Clean AC cars · Experienced drivers · Live booking calendar · Transparent pricing'}</p>
+          <div className="sec-label" style={{display:'inline-flex',marginBottom:'16px'}}>Outstation Cab Service - Live Availability</div>
+          <h1 style={{color:'#fff',fontSize:'clamp(1.8rem,4vw,3rem)',fontWeight:800,marginBottom:'12px'}}>Professional Cab Services in Nashik</h1>
+          <p style={{color:'rgba(255,255,255,.7)',fontSize:'1rem',marginBottom:'28px',maxWidth:'520px'}}>One Way Cab Service • Intercity Taxi Service • AC Vehicles • Experienced Drivers • Transparent Pricing • 24/7 Available</p>
           <div style={{display:'flex',gap:'14px',flexWrap:'wrap'}}>
             <a href="tel:+919270599596" className="btn btn-orange btn-lg">Call to Book</a>
             <a href="https://wa.me/919270599596?text=Hi+I+need+a+car" className="btn btn-ghost btn-lg" target="_blank" rel="noreferrer">WhatsApp</a>
@@ -197,7 +197,7 @@ function CarRental() {
         <div className="container">
           <div className="sec-head reveal active">
             <div className="sec-label">Our Fleet</div>
-            <h2 className="sec-title">Choose Your <span>Car</span></h2>
+            <h2 className="sec-title">Choose Your <span>Cab</span></h2>
             <p className="sec-sub">All AC, clean & well-maintained - driven by experienced local drivers</p>
           </div>
 
@@ -431,7 +431,127 @@ function CarRental() {
         </div>
       </section>
 
-      <section className="calc-section section-pad" id="fareCalc">
+      <section className="section-pad" id="pricing" style={{background:'#f9fafb'}}>
+        <div className="container">
+          <div className="sec-head reveal active">
+            <div className="sec-label">Confirmed Fares</div>
+            <h2 className="sec-title">One-Way Cab <span>Pricing</span></h2>
+            <p className="sec-sub">Fixed rates from Nashik to major destinations</p>
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '24px',
+            marginBottom: '32px'
+          }}>
+            {/* Mumbai Pricing */}
+            <div className="card reveal" style={{
+              borderLeft: '4px solid #e67e22',
+              padding: '24px'
+            }}>
+              <h3 style={{marginBottom: '16px', color: '#0d1b2a', fontSize: '1.1rem'}}>📍 Nashik ↔ Mumbai</h3>
+              <table style={{width: '100%', borderCollapse: 'collapse'}}>
+                <thead>
+                  <tr style={{borderBottom: '2px solid #e5e7eb'}}>
+                    <th style={{padding: '10px 0', textAlign: 'left', fontSize: '0.85rem', fontWeight: 700, color: '#6b7280'}}>Vehicle Type</th>
+                    <th style={{padding: '10px 0', textAlign: 'right', fontSize: '0.85rem', fontWeight: 700, color: '#6b7280'}}>Fare</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{borderBottom: '1px solid #f3f4f6'}}>
+                    <td style={{padding: '12px 0', color: '#1f2937'}}>Sedan (Dzire, Aura)</td>
+                    <td style={{padding: '12px 0', textAlign: 'right', fontSize: '1rem', fontWeight: 700, color: '#d35400'}}>₹3,000</td>
+                  </tr>
+                  <tr style={{borderBottom: '1px solid #f3f4f6'}}>
+                    <td style={{padding: '12px 0', color: '#1f2937'}}>SUV 6+1 (Innova, Ertiga)</td>
+                    <td style={{padding: '12px 0', textAlign: 'right', fontSize: '1rem', fontWeight: 700, color: '#d35400'}}>₹3,500</td>
+                  </tr>
+                  <tr>
+                    <td style={{padding: '12px 0', color: '#1f2937'}}>SUV 7+1 (Innova Crysta)</td>
+                    <td style={{padding: '12px 0', textAlign: 'right', fontSize: '1rem', fontWeight: 700, color: '#d35400'}}>₹5,000</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div style={{marginTop: '14px', fontSize: '0.85rem', color: '#6b7280'}}>💡 Distance: ~170 km | One-way service</div>
+            </div>
+
+            {/* Pune Pricing */}
+            <div className="card reveal" style={{
+              borderLeft: '4px solid #e67e22',
+              padding: '24px'
+            }}>
+              <h3 style={{marginBottom: '16px', color: '#0d1b2a', fontSize: '1.1rem'}}>📍 Nashik ↔ Pune</h3>
+              <table style={{width: '100%', borderCollapse: 'collapse'}}>
+                <thead>
+                  <tr style={{borderBottom: '2px solid #e5e7eb'}}>
+                    <th style={{padding: '10px 0', textAlign: 'left', fontSize: '0.85rem', fontWeight: 700, color: '#6b7280'}}>Vehicle Type</th>
+                    <th style={{padding: '10px 0', textAlign: 'right', fontSize: '0.85rem', fontWeight: 700, color: '#6b7280'}}>Fare</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{borderBottom: '1px solid #f3f4f6'}}>
+                    <td style={{padding: '12px 0', color: '#1f2937'}}>Sedan (Dzire, Aura)</td>
+                    <td style={{padding: '12px 0', textAlign: 'right', fontSize: '1rem', fontWeight: 700, color: '#d35400'}}>₹3,500</td>
+                  </tr>
+                  <tr style={{borderBottom: '1px solid #f3f4f6'}}>
+                    <td style={{padding: '12px 0', color: '#1f2937'}}>SUV 6+1 (Innova, Ertiga)</td>
+                    <td style={{padding: '12px 0', textAlign: 'right', fontSize: '1rem', fontWeight: 700, color: '#d35400'}}>₹4,500</td>
+                  </tr>
+                  <tr>
+                    <td style={{padding: '12px 0', color: '#1f2937'}}>SUV 7+1 (Innova Crysta)</td>
+                    <td style={{padding: '12px 0', textAlign: 'right', fontSize: '1rem', fontWeight: 700, color: '#d35400'}}>₹6,000</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div style={{marginTop: '14px', fontSize: '0.85rem', color: '#6b7280'}}>💡 Distance: ~210 km | One-way service</div>
+            </div>
+
+            {/* Other Routes */}
+            <div className="card reveal" style={{
+              borderLeft: '4px solid #e67e22',
+              padding: '24px'
+            }}>
+              <h3 style={{marginBottom: '16px', color: '#0d1b2a', fontSize: '1.1rem'}}>📍 Other Routes</h3>
+              <ul style={{listStyle: 'none', padding: 0}}>
+                <li style={{padding: '10px 0', borderBottom: '1px solid #f3f4f6', color: '#1f2937'}}>
+                  <strong>Nashik → Shirdi:</strong> <span style={{color: '#d35400', fontWeight: 700}}>₹1,200-1,800</span>
+                </li>
+                <li style={{padding: '10px 0', borderBottom: '1px solid #f3f4f6', color: '#1f2937'}}>
+                  <strong>Nashik → Aurangabad:</strong> <span style={{color: '#d35400', fontWeight: 700}}>₹2,500-3,500</span>
+                </li>
+                <li style={{padding: '10px 0', borderBottom: '1px solid #f3f4f6', color: '#1f2937'}}>
+                  <strong>Nashik → Trimbakeshwar:</strong> <span style={{color: '#d35400', fontWeight: 700}}>₹600-900</span>
+                </li>
+                <li style={{padding: '10px 0', color: '#1f2937'}}>
+                  <strong>Nashik → Saputara:</strong> <span style={{color: '#d35400', fontWeight: 700}}>₹1,400-2,000</span>
+                </li>
+              </ul>
+              <div style={{marginTop: '14px', fontSize: '0.85rem', color: '#6b7280'}}>💡 Prices vary by vehicle type</div>
+            </div>
+          </div>
+
+          <div style={{
+            background: 'rgba(230, 126, 34, 0.08)',
+            border: '1px solid rgba(230, 126, 34, 0.2)',
+            borderRadius: '10px',
+            padding: '20px',
+            marginTop: '24px'
+          }} className="reveal">
+            <h4 style={{marginBottom: '10px', color: '#d35400', fontSize: '0.95rem'}}>✓ What's Included:</h4>
+            <ul style={{margin: 0, paddingLeft: '20px', color: '#555', fontSize: '0.9rem', lineHeight: 1.6}}>
+              <li>Professional driver with vehicle</li>
+              <li>AC & comfortable seating</li>
+              <li>Vehicle maintained & regularly serviced</li>
+              <li>Basic insurance & documentation</li>
+              <li>Fuel charges included</li>
+              <li>24/7 customer support</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad" style={{background:'linear-gradient(135deg, #1a2332, #2a3f5a)'}}>
         <div className="container">
           <div className="sec-head reveal active">
             <div className="sec-label" style={{color:'var(--yellow)',background:'rgba(252,191,73,.1)',borderColor:'rgba(252,191,73,.25)'}}>Instant Estimate</div>
@@ -511,4 +631,4 @@ function CarRental() {
   );
 }
 
-export default CarRental;
+export default CabServices;

@@ -14,7 +14,7 @@ function Header() {
             <span><span className="tbl-dot"></span>{t('topbar_available').replace(/[^\x00-\x7F]/g, '')}</span>
             <span style={{display:'flex', alignItems:'center', gap:'6px'}}>
               <svg viewBox="0 0 384 512" width="12" height="12" fill="currentColor"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg>
-              {t('topbar_loc').replace(/[^\x00-\x7F]/g, '').trim()}
+              <strong>Nashik, Muktainagar · Maharashtra</strong>
             </span>
             <a href="mailto:swarajyatravels8292@gmail.com" style={{display:'flex', alignItems:'center', gap:'6px'}}>
               <svg viewBox="0 0 512 512" width="13" height="13" fill="currentColor"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
@@ -39,21 +39,21 @@ function Header() {
         </div>
       </div>
       <header className="site-header">
-        <div className="container header-inner">
+        <div className="container header-inner" style={{padding:'18px 0'}}>
           <Link to="/" className="logo" aria-label="Swarajya Tours & Travels Home">
             <div className="logo-icon">
               <img src="/assets/logo.png" alt="Swarajya Travels Logo" width="52" height="52"/>
             </div>
-            <div className="logo-text"><strong style={{textTransform:'uppercase',letterSpacing:'1px'}}>SWARAJYA</strong><small>Tours &amp; Travels · Nashik</small></div>
+            <div className="logo-text"><strong style={{textTransform:'uppercase',letterSpacing:'1px'}}>SWARAJYA</strong><small style={{display:'flex', alignItems:'center', gap:'4px'}}>Tours & Travels · <span style={{whiteSpace:'nowrap'}}>Nashik · Muktainagar</span></small></div>
           </Link>
           <nav className={`main-nav ${menuOpen ? 'open' : ''}`}>
-            <ul>
-              <li><Link to="/" onClick={() => setMenuOpen(false)}>{t('nav_home')}</Link></li>
-              <li><Link to="/packages" onClick={() => setMenuOpen(false)}>{t('nav_packages')}</Link></li>
-              <li><Link to="/car-rental" onClick={() => setMenuOpen(false)}>{t('nav_car_rental')}</Link></li>
-              <li><a href="/#about" onClick={() => setMenuOpen(false)}>{t('nav_about')}</a></li>
-              <li><a href="/#enquiry" onClick={() => setMenuOpen(false)}>{t('nav_book')}</a></li>
-              <li><a href="#contact" onClick={() => setMenuOpen(false)}>{t('nav_contact')}</a></li>
+            <ul style={{display:'flex', gap:'12px', alignItems:'center'}}>
+              <li><Link to="/" onClick={() => setMenuOpen(false)} style={{display:'block', padding:'12px 20px', border:'none', borderRadius:'6px', textDecoration:'none', color:'#333', fontWeight:'500', transition:'all 0.3s ease', backgroundColor:'#fff', boxShadow:'0 2px 8px rgba(0,0,0,0.1)'}} onMouseEnter={(e) => {e.target.style.backgroundColor='#e67e22'; e.target.style.color='#fff'; e.target.style.boxShadow='0 4px 12px rgba(230, 126, 34, 0.3)'}} onMouseLeave={(e) => {e.target.style.backgroundColor='#fff'; e.target.style.color='#333'; e.target.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'}}>{t('nav_home')}</Link></li>
+              <li><Link to="/packages" onClick={() => setMenuOpen(false)} style={{display:'block', padding:'12px 20px', border:'none', borderRadius:'6px', textDecoration:'none', color:'#333', fontWeight:'500', transition:'all 0.3s ease', backgroundColor:'#fff', boxShadow:'0 2px 8px rgba(0,0,0,0.1)'}} onMouseEnter={(e) => {e.target.style.backgroundColor='#e67e22'; e.target.style.color='#fff'; e.target.style.boxShadow='0 4px 12px rgba(230, 126, 34, 0.3)'}} onMouseLeave={(e) => {e.target.style.backgroundColor='#fff'; e.target.style.color='#333'; e.target.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'}}>{t('nav_packages')}</Link></li>
+              <li><Link to="/cab-services" onClick={() => setMenuOpen(false)} style={{display:'block', padding:'12px 20px', border:'none', borderRadius:'6px', textDecoration:'none', color:'#333', fontWeight:'500', transition:'all 0.3s ease', backgroundColor:'#fff', boxShadow:'0 2px 8px rgba(0,0,0,0.1)'}} onMouseEnter={(e) => {e.target.style.backgroundColor='#e67e22'; e.target.style.color='#fff'; e.target.style.boxShadow='0 4px 12px rgba(230, 126, 34, 0.3)'}} onMouseLeave={(e) => {e.target.style.backgroundColor='#fff'; e.target.style.color='#333'; e.target.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'}}>Tours</Link></li>
+              <li><a href="/#about" onClick={() => setMenuOpen(false)} style={{display:'block', padding:'12px 20px', border:'none', borderRadius:'6px', textDecoration:'none', color:'#333', fontWeight:'500', transition:'all 0.3s ease', backgroundColor:'#fff', boxShadow:'0 2px 8px rgba(0,0,0,0.1)'}} onMouseEnter={(e) => {e.target.style.backgroundColor='#e67e22'; e.target.style.color='#fff'; e.target.style.boxShadow='0 4px 12px rgba(230, 126, 34, 0.3)'}} onMouseLeave={(e) => {e.target.style.backgroundColor='#fff'; e.target.style.color='#333'; e.target.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'}}>{t('nav_about')}</a></li>
+              <li><a href="/#enquiry" onClick={() => setMenuOpen(false)} style={{display:'block', padding:'12px 20px', border:'none', borderRadius:'6px', textDecoration:'none', color:'#333', fontWeight:'500', transition:'all 0.3s ease', backgroundColor:'#fff', boxShadow:'0 2px 8px rgba(0,0,0,0.1)'}} onMouseEnter={(e) => {e.target.style.backgroundColor='#e67e22'; e.target.style.color='#fff'; e.target.style.boxShadow='0 4px 12px rgba(230, 126, 34, 0.3)'}} onMouseLeave={(e) => {e.target.style.backgroundColor='#fff'; e.target.style.color='#333'; e.target.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'}}>{t('nav_book')}</a></li>
+              <li><a href="#contact" onClick={() => setMenuOpen(false)} style={{display:'block', padding:'12px 20px', border:'none', borderRadius:'6px', textDecoration:'none', color:'#333', fontWeight:'500', transition:'all 0.3s ease', backgroundColor:'#fff', boxShadow:'0 2px 8px rgba(0,0,0,0.1)'}} onMouseEnter={(e) => {e.target.style.backgroundColor='#e67e22'; e.target.style.color='#fff'; e.target.style.boxShadow='0 4px 12px rgba(230, 126, 34, 0.3)'}} onMouseLeave={(e) => {e.target.style.backgroundColor='#fff'; e.target.style.color='#333'; e.target.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'}}>{t('nav_contact')}</a></li>
             </ul>
           </nav>
           <a href="tel:+919270599596" className="btn btn-red header-cta btn-sm" style={{alignItems:'center', gap:'6px'}}>

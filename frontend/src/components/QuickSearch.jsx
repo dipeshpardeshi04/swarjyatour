@@ -10,15 +10,15 @@ function QuickSearch() {
 
   const quickSearch = () => {
     // Basic navigation or filtering simulation
-    if (service === 'Car Rental' || carType !== '') {
-      navigate(`/car-rental${carType ? `?type=${encodeURIComponent(carType)}` : ''}`);
+    if (service === 'Cab Service' || carType !== '') {
+      navigate(`/cab-services${carType ? `?type=${encodeURIComponent(carType)}` : ''}`);
     } else {
       navigate('/packages');
     }
   };
 
   return (
-    <section className="search-bar-section">
+    <section className="search-bar-section" style={{paddingTop: '60px', paddingBottom: '40px'}}>
       <div className="container">
         <div className="search-card">
           <div className="search-field">
@@ -29,7 +29,7 @@ function QuickSearch() {
               <option value="Outdoor Tour">{t('search_opt_outdoor')}</option>
               <option value="Local Sightseeing">{t('search_opt_local')}</option>
               <option value="One-Way Drop">{t('search_opt_oneway')}</option>
-              <option value="Car Rental">{t('search_opt_rental')}</option>
+              <option value="Cab Service">{t('search_opt_rental')}</option>
             </select>
           </div>
           <div className="search-field">

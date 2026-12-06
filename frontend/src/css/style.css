@@ -268,7 +268,7 @@ input, select, textarea { font-family: var(--font); }
 .search-field select:focus, .search-field input:focus { border-color:var(--red); box-shadow:0 0 0 3px rgba(214,40,40,.1); }
 
 /* ── STATS STRIP ── */
-.stats-strip { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; padding:48px 0; }
+.stats-strip { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; padding:48px 0 48px 0; }
 .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
 .stat-box { text-align:center; padding:20px; border-right:1px solid rgba(255,255,255,.08); }
 .stat-box:last-child { border-right:none; }

@@ -38,7 +38,7 @@ function ServicesSection() {
             <p>{t('srv_oneway_desc')}</p>
             <span className="svc-arrow" dangerouslySetInnerHTML={{ __html: t('explore_more') }}></span>
           </Link>
-          <Link to="/car-rental" className="service-card reveal active d2">
+          <Link to="/cab-services" className="service-card reveal active d2">
             <div className="svc-icon"><svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" fill="none" strokeWidth="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></div>
             <h3>{t('srv_rental_title')}</h3>
             <p>{t('srv_rental_desc')}</p>
